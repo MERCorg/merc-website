@@ -68,10 +68,9 @@ nav = [
       "model-checking/symmetry/canonicalize-orbit.md",
     ] },
     { "Parity games" = [
-      "model-checking/parity/parity_games.md",
-      "model-checking/parity/strategy-improvement.md",
-      "model-checking/parity/exponential-constructions.md",
-      "model-checking/parity/hybrid-strategy-improvement.md",
+      "model-checking/parity-games/parity_games.md",
+      "model-checking/parity-games/strategy-improvement.md",
+      "model-checking/parity-games/exponential-constructions.md",
     ] },
     { "Symbolic" = [
       "model-checking/symbolic/ldd.md",
@@ -136,10 +135,9 @@ use_pygments = true
 [project.plugins.redirects.redirect_maps]
 "developer/documentation.md" = "contributing/documentation.md"
 "developer/general.md" = "contributing/general.md"
-"developer/parity/exponential-constructions.md" = "model-checking/parity/exponential-constructions.md"
-"developer/parity/hybrid-strategy-improvement.md" = "model-checking/parity/hybrid-strategy-improvement.md"
-"developer/parity/parity_games.md" = "model-checking/parity/parity_games.md"
-"developer/parity/strategy-improvement.md" = "model-checking/parity/strategy-improvement.md"
+"developer/parity/exponential-constructions.md" = "model-checking/parity-games/exponential-constructions.md"
+"developer/parity/parity_games.md" = "model-checking/parity-games/parity_games.md"
+"developer/parity/strategy-improvement.md" = "model-checking/parity-games/strategy-improvement.md"
 "developer/parsing/disambiguation.md" = "language/parsing/disambiguation.md"
 "developer/parsing/performance.md" = "language/parsing/performance.md"
 "developer/parsing/precedence.md" = "language/parsing/precedence.md"
