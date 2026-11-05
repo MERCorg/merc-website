@@ -41,8 +41,9 @@ memory*, and only indirectly time; see
 ## Setting
 
 **State vectors and positions.** A state is a vector of $K$ values, one per
-process parameter. A set of states is an LDD in which position $p$ is the $p$-th
-node on every path. merc numbers positions $0, \dots, K-1$ from the *top*, the
+process parameter. A set of states is an LDD
+([Decision diagrams, Definition 2](decision-diagrams.md#def-ldd)) in which
+position $p$ is the $p$-th node on every path. merc numbers positions $0, \dots, K-1$ from the *top*, the
 paper numbers levels $K, \dots, 1$, so the paper's top level is the *smallest*
 position here. Basically depth vs height of the tree.
 
