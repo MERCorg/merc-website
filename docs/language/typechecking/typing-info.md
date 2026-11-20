@@ -93,8 +93,9 @@ names written in the declarations;
 `DataSpecification::equation_typing_info`
 returns that of one equation, without the sort names, since a declaration does
 not belong to one equation. An expression checked on its own, by
-`DataSpecification::typecheck_expression_with_typing`,
-comes with typing information of its own. Its variable identifiers and binder
+[`DataSpecification::typecheck_expression`](https://mercorg.github.io/merc/merc_typecheck/struct.DataSpecification.html#method.typecheck_expression),
+comes with typing information of its own, in the returned
+`TypedExpression`. Its variable identifiers and binder
 spans come from a separate resolution call ([Sort and name resolution, Definition 1](name-resolution.md#def-variable-resolution)), so its typed nodes
 must not be combined with the variable tables of another call.
 

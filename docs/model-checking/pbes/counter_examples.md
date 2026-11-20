@@ -7,14 +7,13 @@
 # Counter-example encoding
 
 Solving a [PBES](pbes.md) that encodes a model checking question tells whether a
-modal formula holds, but not *why*. To explain the answer in terms of the
-original process, mCRL2's `lps2pbes` (and `lts2pbes`) can encode extra
-information in the PBES with the `--counter-example` (`-c`) flag. Whenever the
-translation of a modality refers to a transition of the process, it adds a
-reference to an auxiliary propositional variable that identifies that
-transition. The solver then reads the transitions that the evidence for the
-solution depends on off these variables, and turns them into a witness or a
-counter-example, typically as a labelled transition system.
+modal formula holds, but not *why*. However, we can encode this information into
+the PBES as follows. Whenever the translation of a modality refers to a
+transition of the process, it adds a reference to an auxiliary propositional
+variable that identifies that transition. The solver then reads the transitions
+that the evidence for the solution depends on off these variables, and turns
+them into a witness or a counter-example, typically as a labelled transition
+system.
 
 ## The encoding
 
@@ -22,7 +21,7 @@ counter-example, typically as a labelled transition system.
 translation introduces two propositional variables, whose names are
 `Zpos_<i>_<a>` and `Zneg_<i>_<a>`, where `<i>` is the index of the summand and
 `<a>` is derived from the action names. Both take the source state $d$, the
-action arguments $f_i(d, e)$ and the target state $g_i(d, e)$ of a transition as
+action arguments $f_i(d, e)$ and the target state $g_i(d, e)$ (denoted $d'$) of a transition as
 their parameters, and their equations are trivial:
 
 ```math
@@ -84,15 +83,3 @@ the cost of losing evidence, or treat pseudo-simple formulas as simple. The
 latter is what the [pre-SRF](srf_transformation.md#pre-srf) does: it keeps the
 counter-example variables inside the conditions of its summands instead of
 introducing summands for them.
-
-## In merc
-
-[`is_counter_example_name`](https://mercorg.github.io/merc/merc_pbes/)
-recognises a counter-example variable by the `Zpos_<i>_` or `Zneg_<i>_` prefix of
-its name,
-`is_counter_example_positive`
-tells the two apart, and
-`counter_example_index`
-extracts the summand index $i$. Like mCRL2, merc relies on this naming
-convention: an equation is not checked to actually have the trivial right-hand
-side of a counter-example equation.

@@ -65,6 +65,7 @@ The passes, in the order the code runs them, are:
 During type checking, sorts are interned indices into one table, so sort
 equality is a single integer comparison, and typings are kept in side tables
 keyed by expression. Only the final [lowering](../../rewriting/data/lowering.md) phase
+in [`merc_lowering`](https://github.com/MERCorg/merc/tree/a9f0259883ea12597f8e73bf403245f727312673/crates/language/lowering)
 produces the maximally shared term representation that the rest of merc, such as
 [`merc_sabre`](https://mercorg.github.io/merc/merc_sabre/index.html) and
 [`merc_explore`](https://mercorg.github.io/merc/merc_explore/index.html),
@@ -72,10 +73,13 @@ consumes.
 
 Specifications built on a data specification reuse this pipeline:
 `ProcessSpecification`
-and
+in [`merc_process`](https://github.com/MERCorg/merc/tree/a9f0259883ea12597f8e73bf403245f727312673/crates/language/process),
 `ModalSpecification`
-in `merc_typecheck` itself, and the PBES and PRES specifications in
+in [`merc_formula`](https://github.com/MERCorg/merc/tree/a9f0259883ea12597f8e73bf403245f727312673/crates/language/formula), and
+the PBES and PRES specifications in
 [`merc_pbes`](https://mercorg.github.io/merc/merc_pbes/index.html) and
-[`merc_pres`](https://mercorg.github.io/merc/merc_pres/index.html), which use
-the building blocks that `merc_typecheck` exposes behind its `internal` feature.
+[`merc_pres`](https://mercorg.github.io/merc/merc_pres/index.html). They use the
+building blocks that `merc_typecheck` exposes behind its `internal` feature,
+which `merc_lowering` also uses to read the inferred typing; see
+[Specification type checking](../specification/index.md).
 See [Specification type checking](../specification/index.md).

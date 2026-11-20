@@ -181,15 +181,13 @@ that different equations have in common.
 
 ## Pre-SRF {#pre-srf}
 
-For generating evidence, mCRL2's `pbessolvesymbolic` uses a *pre-SRF*, in which
-the conditions $f_{ij}$ may be
-[pseudo-simple](counter_examples.md#pseudo-simple-formulas): they can contain
-the counter-example variables `Zpos` and `Zneg`, so that the evidence still
-identifies the transitions of the process. The transformation to pre-SRF uses
-the rules above,
-where $f$ ranges over pseudo-simple formulas, and additionally merges the simple
-operands of a chain of the equation's own connective, subsuming the
-corresponding rules above:
+For generating evidence we use an alternative form in which the conditions
+$f_{ij}$ may be [pseudo-simple](counter_examples.md#pseudo-simple-formulas):
+they can contain the counter-example variables `Zpos` and `Zneg`, so that the
+evidence still identifies the transitions of the process. The transformation to
+pre-SRF uses the rules above, where $f$ ranges over pseudo-simple formulas, and
+additionally merges the simple operands of a chain of the equation's own
+connective, subsuming the corresponding rules above:
 
 ```math
 \begin{align*}
@@ -210,45 +208,6 @@ disjuncts (or with the simple conjuncts), so that they only apply when no escape
 summand does. The simple operands are checked *without* allowing
 counter-example variables, since the combined condition is copied into the
 conditions of other summands as is.
-
-## Differences in merc
-
-merc's `pbes_to_srf`
-and `pbes_to_pre_srf`
-both take a `merge_simple_expressions` flag, like mCRL2, and differ from mCRL2 in
-the following ways.
-
-- **Chains are flattened for plain SRF too.** A chain of the equation's own
-  connective is split into its distinct operands (`split_and`/`split_or`, which,
-  like mCRL2's, return each operand once) for both forms, and with
-  `merge_simple_expressions` its simple operands are merged as in the pre-SRF
-  rules. mCRL2 only does this for pre-SRF, and transforms the operands of a
-  plain SRF chain one by one, so it can produce the same summand more than once.
-- **The one-sided rules apply without merging when the other side is an
-  instantiation.** mCRL2 applies $R_{\lor,\sigma}(\varphi \land f, V)$ and its
-  duals only with `merge_simple_expressions`, and otherwise introduces a new
-  equation for the whole $\varphi \land f$. For $f \land X(e)$, however, that
-  equation is classified exactly like the one it came from, by the exception in
-  $\mathit{conj}$, and is deferred again, forever. All mCRL2 tools pass `true`,
-  so this does not show there. merc always pulls out a simple side that is next
-  to an instantiation.
-- **Conditions are built with optimising constructors.** Conjunctions,
-  disjunctions and negations of conditions absorb the constants `true` and
-  `false` and double negations as they are built (see `optimized_and` and
-  friends in `merc_utilities`), so the condition of $\TRUE \land X(e)$ is not
-  carried along as such.
-- **Trivial summands are removed.**
-  `pbes_to_srf`
-  finishes with
-  `simplify_srf_pbes`,
-  which simplifies every guard and drops the summands whose guard is $\FALSE$ in
-  a disjunctive equation, or vacuous in a conjunctive one. An unconditional
-  summand to $\Xtrue$ in a disjunctive equation (or to $\Xfalse$ in a
-  conjunctive one) decides the equation, which is then replaced by that single
-  summand, so that it no longer depends on the other, now irrelevant, summands.
-- **The input must be well typed.** Both functions first call
-  [`Pbes::check_well_typed`](pbes.md#well-typedness), for the reason explained
-  next.
 
 ## Variable capture {#variable-capture}
 
@@ -274,15 +233,5 @@ Y(b)$, in which the parameter $b$ has been captured by the quantifier. The
 transformed equation $X(b) = Y(\FALSE) \lor \exists b \ldotp b \land Y(b)$ makes
 $X(\FALSE)$ true.
 
-This PBES is ill-typed, since the quantifier variable $b$ has the same name as a
-parameter, and mCRL2's parser renames such variables. mCRL2's PBES library does
-not check for it however, so the PBES can still reach `pbes2srf` when it is
-constructed directly or read from a `.pbes` file. Solving it through mCRL2's SRF
-transformation indeed yields `true`, whereas solving it directly yields `false`.
-merc rejects it with `PbesWellTypedError::QuantifierShadowsParameter` instead.
-The `write_srf_capture` example of `merc_pbes` writes this PBES in the binary
-format: `cargo run -p merc_pbes --example write_srf_capture -- srf_capture.pbes`.
-
-For pre-SRF, the merging rules for chains move conditions under quantifiers in
-the same way, and the same capture occurs, for example in $\nu X(b{:}\mathbb{B})
-= b \lor \exists b{:}\mathbb{B} \ldotp Y(b)$.
+As such for PBES we require as a precondition that no quantifier variable
+shadows a PVI parameter.

@@ -4,9 +4,8 @@ This page defines parity games, strategies, plays and winning, and attractors,
 following Section 2 of Friedmann and Lange [FL09], as they are formalised in Lean
 in the `MercLib/ParityGame` library of
 [merc-verified](https://github.com/MERCorg/merc-verified) (Definitions 1 to 9).
-The other pages of this section, [Strategy improvement](strategy-improvement.md),
-[Exponential lower bounds](exponential-constructions.md) and
-[Hybrid strategy improvement](hybrid-strategy-improvement.md), build on them. The parity game solvers of merc are in the
+The other pages of this section, [Strategy improvement](strategy-improvement.md) and
+[Exponential lower bounds](exponential-constructions.md), build on them. The parity game solvers of merc are in the
 [`merc_vpg`](https://mercorg.github.io/merc/merc_vpg/index.html) crate.
 
 ## Games
@@ -100,7 +99,7 @@ $V_i \cap (\mathrm{Attr}_i(U) \setminus U)$ reaches $U$.
 (Definition 7) with positional strategies; Zielonka's algorithm computes one.
 
 Both theorems are proved in Lean, without `sorry`, in the
-[`MercLib/ParityGame`](https://github.com/MERCorg/merc-verified/tree/main/MercLib/ParityGame) library of merc-verified. They are the same results as
+[`MercLib/ParityGame`](https://github.com/MERCorg/merc-verified/tree/main/MercLib/Theory/ParityGame) library of merc-verified. They are the same results as
 [Zielonka's algorithm, Theorems 1 and 2](../symbolic/zielonka.md#thm-attractor), which apply
 them to the symbolic implementation of Zielonka's algorithm.
 

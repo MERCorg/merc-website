@@ -71,8 +71,22 @@ escape.
 set in which solving is sound against every future extension of $\G$: a vertex
 won by $\alpha$ in the subgame on $\safe\alpha$ is won by $\alpha$ in every
 extension ([LWW22], Lemma 1), and a dominion that reaches outside it need not be
-([LWW22], Lemma 2 and Corollary 1). Proved in the paper; not formalised in
-Lean.
+([LWW22], Lemma 2 and Corollary 1). Proved in the paper. The first half,
+[LWW22] Lemma 1, is proved in Lean as
+[`IncompleteGame.DominionsSurvive`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/ParityGame/Incomplete.lean),
+for the extension order with no new successors of complete vertices: read
+literally, [LWW22] Definition 3 only forbids new edges from complete vertices
+to old ones, and a complete opponent vertex could then escape a dominion along
+an edge to a new vertex. [LWW22] Lemma 2 is proved in Lean as
+[`IncompleteGame.UnsafeLost`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/ParityGame/Incomplete.lean):
+there is one extension in which the opponent has a dominion containing every
+vertex outside $\safe\alpha$. Theorem 1 itself is proved in Lean as
+[`IncompleteGame.SafeOptimal`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/ParityGame/Incomplete.lean),
+for finite games, with "won" meaning "in a positional dominion". The proof in
+[LWW22] has a gap: a safe vertex that $\alpha$ wins in $\G$ need not lie in an
+$\alpha$-dominion of $\G \cap \safe\alpha$, since $\alpha$ may win it only by moving
+into the unsafe part. The Lean proof instead uses the extension of Lemma 2 for
+every vertex of $W_?$.
 
 The implementation ports this with one addition beyond the literal formula:
 
@@ -129,11 +143,20 @@ $X \subseteq \safe\alpha$,
 $\SAttr_\alpha(\G, X) = \Attr_\alpha(\G \cap \safe\alpha, X)$.
 
 The step case is [LWW22], Lemma 3: $\spre_\alpha(\G, X)$ agrees with the
-ordinary $\cpre_\alpha$ computed inside the safe subgame. Theorem 2 is proved in
-the paper; not formalised in Lean. This equality
+ordinary $\cpre_\alpha$ computed inside the safe subgame. Both are proved in
+Lean, as
+[`IncompleteGame.SafeCpreEq`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/ParityGame/Incomplete.lean)
+and
+[`IncompleteGame.SafeAttrEq`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/ParityGame/Incomplete.lean). This equality
 is what lets every solver below use $\spre_\alpha/\SAttr_\alpha$ freely in
 place of $\cpre_\alpha/\Attr_\alpha$ and stay just as sound as if it had
-first restricted itself to $\safe\alpha$.
+first restricted itself to $\safe\alpha$. In particular, the safe attractor
+of an $\alpha$-dominion inside $\safe\alpha$, and the safe $\alpha$-attractor of
+the opponent's complete sinks, are $\alpha$-dominions in every extension
+([LWW22], Corollaries 2 and 3), proved in Lean as
+[`IncompleteGame.SAttrDominion`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/ParityGame/Incomplete.lean)
+and
+[`IncompleteGame.SinkAttrDominion`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/ParityGame/Incomplete.lean).
 
 The `ControlPredecessors` and `Attractor` routines below implement
 $\spre_\alpha/\SAttr_\alpha$ directly, with `incomplete` threaded through as an
@@ -284,7 +307,7 @@ attractor:
 \begin{algorithmic}[1]
 \Function{AcceptCycle}{$\alpha, U, \mathit{incomplete}$}
   \State $\mathit{attracted}, \_ \gets \Call{Attractor}{\alpha, U, \mathit{total}, V_{\mathrm{player}}, \mathit{incomplete}}$
-  \Statex \Comment{safety: $\SAttr_\alpha$, by Theorem 5, closes $U$ into a won region without ever computing $\safe\alpha$}
+  \Statex \Comment{safety: $\SAttr_\alpha$, by [LWW22] Corollary 2, closes $U$ into a won region without ever computing $\safe\alpha$}
   \State $\mathit{winning}[\alpha] \gets \mathit{winning}[\alpha] \cup \mathit{attracted}$
 \EndFunction
 \end{algorithmic}
@@ -436,5 +459,5 @@ by that player's strategy) to a sound partial solution that extends it.
 
 Theorem 3 is proved in Lean, without `sorry`, as
 `FatalAttractorOriginalSound` in the
-[`MercLib/ParityGame`](https://github.com/MERCorg/merc-verified/tree/main/MercLib/ParityGame) library of merc-verified. The safe, monotone variant above, for partial games
+[`MercLib/ParityGame`](https://github.com/MERCorg/merc-verified/tree/main/MercLib/Theory/ParityGame) library of merc-verified. The safe, monotone variant above, for partial games
 ($I \neq \emptyset$), is not formalised.

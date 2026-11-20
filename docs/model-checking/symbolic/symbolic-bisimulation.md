@@ -91,12 +91,12 @@ puts $s$ and $t$ in one block":
 
 | theorem | Lean |
 |---|---|
-| Theorem 1, stable partitions | [`IsStable.bisimilarity`](https://github.com/MERCorg/merc-verified/blob/main/Challenges/Signatures.lean), for [`StrongSignature`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Signatures/Signature.lean) |
-| Theorem 1, fixed point | [`StrongFixPoint.bisimilarity` and `strongFixPoint`](https://github.com/MERCorg/merc-verified/blob/main/Challenges/Signatures.lean), for [`StrongFixPoint`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Signatures/Signature.lean) |
+| Theorem 1, stable partitions | [`IsStable.bisimilarity`](https://github.com/MERCorg/merc-verified/blob/main/Challenges/Signatures.lean), for [`StrongSignature`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Signatures/Signature.lean) |
+| Theorem 1, fixed point | [`StrongFixPoint.bisimilarity` and `strongFixPoint`](https://github.com/MERCorg/merc-verified/blob/main/Challenges/Signatures.lean), for [`StrongFixPoint`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Signatures/Signature.lean) |
 
 These are statements about signatures, not about the symbolic algorithm below,
 which is not formalised. The explicit refinement algorithm of `merc_reduction`
-is verified separately in [`MercLib/Sigref`](https://github.com/MERCorg/merc-verified/tree/main/MercLib/Sigref).
+is verified separately in [`MercLib/Sigref`](https://github.com/MERCorg/merc-verified/tree/main/MercLib/Theory/Sigref).
 
 ### Example
 
@@ -169,7 +169,7 @@ every $\sig_j$, hence for $\sig_{\bisim}$, and Theorem 1 applies.
 
 Theorem 2 is proved on paper only (this proof idea). Lean proves the special case
 of one class per label, `SplitFixPoint_eq_StrongFixPoint`, for
-[`SplitSignature`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Signatures/Signature.lean),
+[`SplitSignature`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Signatures/Signature.lean),
 but as a private lemma of the generated proofs, not as a human-vetted statement.
 The disjointness is needed: two groups with a common label $a$ in different
 classes would compare the $a$-steps of one group with those of the other

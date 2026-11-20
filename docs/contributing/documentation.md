@@ -69,7 +69,7 @@ that reader needs, in an order that allows them to stop early.
 - Pseudocode is given for algorithms that originate in merc or deviate from the
   cited paper, in the notation of the page and without Rust identifiers. Lean
   code is not copied into a page; the Lean definition is linked instead.
-- Measured results belong on the [benchmark pages](../benchmarks/index.md),
+- Measured results belong on the [benchmark pages](../benchmarks/),
   since they change with the code.
 - Document what is implemented. Plans and proposals belong in an issue until the
   code exists.

@@ -11,22 +11,22 @@
 ```
 # Exponential lower bounds for strategy improvement
 
-[Strategy improvement](strategy-improvement.md) needs polynomially many steps per iteration, but
-the number of iterations depends on the improvement rule. This page states the known exponential
-lower bounds and shows how they are built: as binary counters made of gadgets. It covers
-Friedmann's construction for switch-all in detail, with the trace of one increment, states the lower
-bound for symmetric strategy improvement, and explains why the hybrid rule
-([H-B](hybrid-strategy-improvement.md)) escapes Friedmann's counter. The definitions used here
-(games and winning, play values, best responses, improving edges) are
-[Parity games, Definitions 1 to 9](parity_games.md#def-parity-game) and
-[Strategy improvement, Definitions 1 to 7](strategy-improvement.md#def-relevance-order).
+[Strategy improvement](strategy-improvement.md) needs polynomially many steps
+per iteration, but the number of iterations depends on the improvement rule.
+This page states the known exponential lower bounds and shows how they are
+built: as binary counters made of gadgets. It covers Friedmann's construction
+for switch-all in detail, with the trace of one increment, states the lower
+bound for symmetric strategy improvement. The definitions used here (games and
+winning, play values, best responses, improving edges) are [Parity games,
+Definitions 1 to 9](parity_games.md#def-parity-game) and [Strategy improvement,
+Definitions 1 to 7](strategy-improvement.md#def-relevance-order).
 
 ## Binary counters {#binary-counters}
 
-Lower bounds for strategy improvement are built as **binary counters** [Fri11], see
-[Hybrid strategy improvement (H-B), Definition 10](hybrid-strategy-improvement.md#def-gadget-bit-counter). A *gadget* is a small
-subgame with a designed role. A *bit* is a gadget that is either set or unset. With $k$ bits, the
-algorithm is made to pass through all $2^k$ counter states. Two properties are needed:
+Lower bounds for strategy improvement are built as **binary counters** [Fri11].
+A *gadget* is a small subgame with a designed role. A *bit* is a gadget that is
+either set or unset. With $k$ bits, the algorithm is made to pass through all
+$2^k$ counter states. Two properties are needed:
 
 - **(T1) gating:** bit $i$ is not set before all lower bits are set;
 - **(T2) reset:** setting bit $i$ unsets all lower bits, which are then set again one by one.
@@ -42,7 +42,7 @@ circles are Even's vertices, boxes are Odd's, and the small numbers are prioriti
 every play of $(\sigma, \bar\sigma)$ ends in $x$, so Odd wins every vertex, and the whole
 construction lives in the *paths* to $x$, that is, in the sets $B$ of the play values. The graph has
 cycles: the bits below, and paths through the spine. But no play of the current profile stays on
-one, because Odd always escapes. Such runs are called *sink runs* ([Hybrid strategy improvement (H-B), Definition 4](hybrid-strategy-improvement.md#def-sink-runs)).
+one, because Odd always escapes.
 
 ## The pieces
 
@@ -177,32 +177,6 @@ advice it gives Even is misleading. They also note (their Appendix B) that switc
 that has an improving edge, guided by the opponent only in the choice among them, is exponential on
 Friedmann's switch-best family. On that family every vertex has exactly one improving edge, so such
 a rule switches exactly like switch-all.
-
-## Why the symmetric rules escape Friedmann's counter {#why-the-symmetric-rules-escape-friedmanns-counter}
-
-| $n$ | vertices | VJ (switch-all) | SSI | GSSI | H-B |
-|---|---|---|---|---|---|
-| 1 | 14 | 8 | 3 | 5 | 3 |
-| 2 | 24 | 26 | 4 | 9 | 4 |
-| 3 | 34 | 62 | 7 | 13 | 5 |
-| 4 | 44 | 134 | 8 | 17 | 7 |
-| 5 | 54 | 278 | 11 | 21 | 9 |
-| 6 | 64 | 566 | 12 | 25 | 11 |
-
-**Observation.** On $G_n$, H-B takes $2n - 1$ iterations for $3 \le n \le 6$ (the table above).
-
-The reason is as follows. While bit $i$ is open, Odd's best response
-stays on its cycle ($\bar\sigma(e_i) = d_i$). Against that, Even's best response $\sigma^*$ closes
-the cycle and wins it. So $K^*$ shows the open bit as an **exploit** ([Hybrid strategy improvement (H-B), Definition 6](hybrid-strategy-improvement.md#def-exploit)), the filter at
-$d_i$ keeps only $e_i$, and the lane edges no longer pass the filter there. H-B sets the bits from the
-top down, one per iteration (on $G_3$: $d_3 \to e_3$, then $d_2 \to e_2$, then $d_1 \to e_1$), and it
-never resets one. The lane only delays a rule that follows the current values $\Xi$. The filter
-follows $K^*$, which already knows where the winning cycles are against Odd's current play.
-
-A counter against H-B would therefore have to gate on *Odd's best response* rather than on $\Xi$.
-Setting a bit would have to change $\bar\sigma$ at every lower bit, so that their cycles stop being
-exploits and their edges re-open. No such reset beyond two bits has been found, see the open
-[Hybrid strategy improvement (H-B), Conjecture 1](hybrid-strategy-improvement.md#conj-polynomial-iterations).
 
 ## References
 

@@ -10,18 +10,13 @@
 ```
 # Strategy improvement
 
-*Strategy improvement* solves a parity game by repeatedly improving a
-positional strategy of one player until it is optimal [VJ00]. merc implements
-it in the [`merc_vpg`](https://mercorg.github.io/merc/merc_vpg/) crate, with
-the classic switch-all rule as `merc-vpg solve --solver vj-si`. This page gives
-the definitions and theorems that strategy improvement rests on: play values,
-best responses and improving edges (Definitions 1 to 7, Theorems 1 to 3). It
-assumes parity games, strategies and winning, [Parity games, Definitions 1 to 9](parity_games.md#def-parity-game). The
-[hybrid rule H-B](hybrid-strategy-improvement.md) builds on them, and
-[Exponential lower bounds](exponential-constructions.md) shows how the classic
-rules are forced to take exponentially many iterations. The definitions and the
-theorems on H-B are formalised in Lean in
-[merc-verified](https://github.com/MERCorg/merc-verified).
+*Strategy improvement* solves a parity game by repeatedly improving a positional
+strategy of one player until it is optimal [VJ00]. This page gives the
+definitions and theorems that strategy improvement rests on: play values, best
+responses and improving edges (Definitions 1 to 7, Theorems 1 to 3). It assumes
+parity games, strategies and winning, [Parity games, Definitions 1 to
+9](parity_games.md#def-parity-game). [Exponential lower bounds](exponential-constructions.md) shows how the classic
+rules are forced to take exponentially many iterations.
 
 ## Overview
 
@@ -43,6 +38,8 @@ decision processes, and of the simplex method.
    ([Theorem 1](#theorems)), so no strategy repeats.
 5. **Stop** when no edge is improving. Then $\sigma$ is optimal, and the winners
    are read off the values ([Theorem 2](#theorems)).
+
+Given as pseudocode below:
 
 ```math algorithm
 \begin{algorithmic}[1]
@@ -72,9 +69,6 @@ open question is the *number of iterations*, which depends on the
 
 The notation follows [VJ00] and [vDLM24]: $\bar\sigma$ is Odd's best response
 to Even's strategy $\sigma$, and $\Xi_\sigma$ (or $\Xi$) its valuation.
-The definitions specific to H-B are
-[Hybrid strategy improvement (H-B), Definitions 1 to 10](hybrid-strategy-improvement.md#def-filter).
-
 Parity games $\G = (V, V_0, V_1, E, \mathrm{pr})$ with vertices
 $V = \{0, \ldots, n-1\}$ and successors $\succs(v)$ are
 [Parity games, Definition 1](parity_games.md#def-parity-game).
@@ -292,17 +286,6 @@ the profile:
 
 The current move is kept unless some successor is strictly better. Among
 equally good better successors, the first one is taken.
-
-## In merc
-
-The solver in [`merc_vpg`](https://mercorg.github.io/merc/merc_vpg/) first
-relabels the game to its relevancy game (Definition 2), so that the relevance
-order is the order on the vertex indices, and maps the strategies back
-afterwards. Runs start from the initial profile $p_0$ (Definition 3). The Lean
-formalisation in [merc-verified](https://github.com/MERCorg/merc-verified)
-computes play values directly from Definition 4, by iterating the profile,
-rather than with the tree structure above. Both give the same order
-(Definition 5).
 
 ## References
 

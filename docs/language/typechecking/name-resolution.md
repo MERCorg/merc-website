@@ -23,7 +23,7 @@ Variable identifiers are unique within one resolution call only: every call
 numbers its binders from zero. A whole data specification is resolved in one
 call, so its binders never collide. An expression that is checked later against
 an already resolved specification, by
-[`DataSpecification::typecheck_expression`](https://mercorg.github.io/merc/merc_typecheck/),
+[`DataSpecification::typecheck_expression`](https://mercorg.github.io/merc/merc_typecheck/struct.DataSpecification.html#method.typecheck_expression),
 is resolved by a call of its own, starting from an empty scope, and its
 identifiers may coincide numerically with those of the specification. The
 identifiers, and the table from identifiers to declaration spans built in the

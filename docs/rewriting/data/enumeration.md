@@ -41,7 +41,7 @@ those images in without rewriting them again; this is
 [`RewriteEngine::rewrite_with`](https://mercorg.github.io/merc/merc_sabre/trait.RewriteEngine.html#method.rewrite_with).
 
 Throughout, the rewrite system is assumed to be sound for the specification
-([Conditional rewriting, Theorem 1](../rewriters/conditional-rewriting.md#thm-soundness)):
+(the soundness assumption for the rewrite system):
 $t$ and $\nf(t)$ are equal in every model, under every valuation of their free
 variables.
 

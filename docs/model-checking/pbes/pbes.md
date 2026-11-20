@@ -4,11 +4,10 @@
 # Parameterised Boolean equation systems
 
 A *parameterised Boolean equation system* (PBES) is a sequence of fixpoint
-equations over predicates with data parameters. PBESs are the target of model
-checking modal $\mu$-calculus formulas with data: solving the PBES answers the
-model checking question. This page defines PBESs and the classes of formulas and
-PBESs that the other pages of the PBES section rely on (Definitions 1 to 4). merc stores PBESs in the
-[`merc_pbes`](https://mercorg.github.io/merc/merc_pbes/) crate, in the same
+equations over predicates with data parameters. This page defines PBESs and the
+classes of formulas and PBESs that the other pages of the PBES section rely on.
+The corresponding PBES implementation lives in the
+[`merc_pbes`](https://mercorg.github.io/merc/merc_pbes/) crate, using the same
 term format as mCRL2, so that `.pbes` files can be read and written as is.
 
 ## Syntax
@@ -50,8 +49,7 @@ initial state. The right-hand sides are
 maximally shared terms, so that equality and hashing take constant time and the
 long chains that, for example, quantifier enumeration produces are cheap to
 copy. Use `PbesExpressionRef::kind` to match on the top-level shape of an
-expression. The Boolean constants are the data literals `true` and `false`,
-exactly as in mCRL2.
+expression. The Boolean constants are the data literals `true` and `false`.
 
 ## Simple formulas {#simple-formulas}
 
@@ -71,8 +69,7 @@ $\mathit{false}$. A formula whose only instantiations are of these variables is
 implications occur only inside data expressions, i.e. the right-hand sides only use $\land$, $\lor$, $\forall$,
 $\exists$ on top of data expressions and instantiations. Any PBES can be
 normalised by pushing negations inwards, using the De Morgan laws and the
-dualities between the quantifiers and the fixpoint operators. The
-[SRF transformation](srf_transformation.md) assumes its input is normalised.
+dualities between the quantifiers and the fixpoint operators.
 
 ## Well-typedness {#well-typedness}
 
