@@ -216,6 +216,20 @@ nothing else. The innermost rewriter rewrites every argument, from left to
 right, before the symbol is matched; the jitty rewriter runs the strategy of a
 lazy symbol instead.
 
+The machine leaves that decision to a *scheduler*, which it consults at five
+points: when it takes a term of the input apart, when a rule applies and its
+right-hand side is entered, when a variable of the right-hand side is read,
+when a program reaches a *hook*, and when work that the scheduler placed on
+the configuration stack resumes. A hook is an instruction of a
+[program](innermost.md#def-program) that the scheduler interprets. The
+innermost scheduler declines to take a term apart, has no hooks, and reads
+variables from the matched arguments on the value stack, so that the machine
+computes [Innermost rewriting, Def. 1](innermost.md#def-innermost-normal-form).
+The jitty scheduler starts the strategy of a lazy symbol of the input, and
+compiles every right-hand side with a hook in place of each occurrence of a
+lazy symbol and each suspended argument (below). A right-hand side without
+hooks runs as under the innermost scheduler, without an environment.
+
 The machine is not recursive: a stack of configurations says what to do with a
 stack of values, and it handles strategy steps, rule applications and
 suspended arguments in one loop. Every configuration takes its inputs from the
@@ -276,9 +290,10 @@ Rewrite steps, symbol comparisons, condition cache hits, and the number of
 applications of every rule are counted by
 [`RewriteMetrics`](https://mercorg.github.io/merc/merc_sabre/struct.RewriteMetrics.html),
 which `merc_sabre` only gathers when its `metrics` feature is enabled, since
-counting slows down every step. The `merc-rewrite` tool, built with its
-`metrics` feature, logs them after every rewrite; its `jitty` rewriter is the
-`JittyRewriter`.
+counting slows down every step. Each rewriter returns the metrics of its last
+rewrite through `metrics`. The `merc-rewrite` tool, built with its `metrics`
+feature, logs them after every rewrite of its `innermost` and `sabre`
+rewriters; it does not offer the jitty rewriter.
 
 ## Performance
 
