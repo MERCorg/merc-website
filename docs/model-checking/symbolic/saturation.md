@@ -105,7 +105,7 @@ $$
 so reachability is *one* call $\textsc{Saturate}(I, 0)$, and it works unchanged
 for a set of initial states. The paper's `Generate` procedure disappears.
 
-```math
+```math algorithm
 \begin{algorithmic}[1]
 \Function{Saturate}{$q, p$}
   \If{$q$ is a terminal} \State \Return $q$ \EndIf
@@ -183,7 +183,7 @@ source value:
 Below $\Top(e)$ the event has to be applied to the continuation, and every node built
 there has to come out saturated, because it may be used as a child later:
 
-```math
+```math algorithm
 \begin{algorithmic}[1]
 \Function{SatRecFire}{$q, R, m, l$}
   \If{$m = \mathit{true}$} \State \Return $q$ \Comment{below $\Bot(e)$: identity, and $q$ is saturated already} \EndIf

@@ -70,7 +70,8 @@ Formalised in Lean as
 3. if $r = \nd{w}{e}{s}$ then $v < w$.
 
 So the values on every spine strictly increase, no node has an empty down
-child, and every vector in $\den{X}$ has length $n$. Formalised in Lean as
+child, no right child is $\One$ (since $\One$ has height $0$ only), and every
+vector in $\den{X}$ has length $n$. Formalised in Lean as
 [`Ldd.WellFormed`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/LDD/Ldd.lean).
 
 Every position of a vector has its own node on every path, so the LDDs are
