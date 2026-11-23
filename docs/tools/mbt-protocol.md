@@ -11,12 +11,12 @@ outputs. Anyone can write an adapter for their own system and reuse the
 same MBT tool and the same conformance checking logic.
 
 This page describes the protocol's roles, lifecycle and testing semantics
-at a conceptual level. It deliberately leaves out the wire format — the
-exact JSON message shapes are an implementation detail of the two existing
-implementations ([`merc-mbt`](https://github.com/mlaveaux/merc-mbt), in
-Rust, and an experimental `mcrl2mbt` tool in the mCRL2 toolset itself) and
-are specified there for anyone implementing a new adapter or a third
-implementation of the tool side.
+at a conceptual level. It is implemented by
+[`merc-mbt`](https://github.com/mlaveaux/merc-mbt), in Rust, and by an
+experimental `mcrl2mbt` tool in the mCRL2 toolset. The messages, their
+fields and the exact processing rules are specified in
+[Model-based testing messages](mbt-messages.md), the reference for
+implementing a new adapter or a new tool side.
 
 ## Roles
 
