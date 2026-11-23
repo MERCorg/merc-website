@@ -30,7 +30,7 @@ exactly once. This page defines the set automaton and its construction, after
 
 (Definitions 1 to 8, Theorems 1 to 3), and then how merc's
 [`SetAutomaton`](https://mercorg.github.io/merc/merc_sabre/struct.SetAutomaton.html)
-deviates from it (Definition 9, Conjecture 1). The automaton is the matching
+deviates from it (Definition 9, Theorem 4). The automaton is the matching
 step of
 [`SabreRewriter`](https://mercorg.github.io/merc/merc_sabre/struct.SabreRewriter.html),
 the **S**et **A**utomaton **B**ased **R**ewrit**e** engine of
@@ -132,6 +132,11 @@ Section 6).
 \end{algorithmic}
 ```
 
+The executable form in Lean is
+[`findMatches`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Rewriting/SetAutomaton.lean),
+which takes a non-empty batch of configurations out of $W$ in each iteration,
+for any choice of batch, and also records the positions it inspects.
+
 ## Construction
 
 The states are sets of match goals, and the transitions are computed from a
@@ -227,24 +232,47 @@ discovered so far:
 \end{algorithmic}
 ```
 
+The executable form in Lean is
+[`construct`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Rewriting/SetAutomaton.lean),
+which takes the labelling $L$ as a parameter and expands all states found in
+the previous round at once; neither changes the tables.
+
 ## Finiteness and correctness
 
 <a id="thm-finite-automaton"></a>**Theorem 1 (finite automaton).** Every reachable state has a root goal, so its
 label is defined, and there are finitely many reachable states; hence
-Construct terminates ([EG21], Corollaries 1 and 2).
+Construct terminates ([EG21], Corollaries 1 and 2). Finiteness is proved in
+Lean as
+[`FinitelyManyStates`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/SetAutomaton.lean),
+and termination of `construct`, with exactly the tables of Definition 8 on the
+reachable states, as
+[`ConstructCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Rewriting/SetAutomaton.lean).
 
 <a id="thm-one-inspection-per-symbol"></a>**Theorem 2 (one inspection per symbol).** For every closed term $t$, the
 configurations reached by evaluating $M$ on $t$ form a finite tree, and
 $(s, p) \mapsto p.L(s)$ is a bijection from them to $\Dom(t)$ ([EG21],
 Corollaries 3 and 4). Every position of $t$ is inspected exactly once, also
-when the configurations are explored in parallel.
+when the configurations are explored in parallel. The bijection is proved in
+Lean as
+[`InspectsOnce`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/SetAutomaton.lean);
+for `findMatches`,
+[`FindMatchesCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Rewriting/SetAutomaton.lean)
+states that it inspects every position of $\Dom(t)$ exactly once, for every
+choice of batches.
 
 <a id="thm-correctness"></a>**Theorem 3 (correctness).** For every closed term $t$,
 $\eval_M(s_0, \varepsilon, t) = \{\ell@p \in \Lpat \times \Dom(t) \mid \ell \text{ matches } t \text{ at } p\}$
-([EG21], Theorem 1).
+([EG21], Theorem 1). Proved in Lean as
+[`Correct`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/SetAutomaton.lean),
+and for the matches returned by `findMatches` in
+[`FindMatchesCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Rewriting/SetAutomaton.lean).
 
-Theorems 1 to 3 are proved on paper in [EG21], with proof sketches there and the
-details in the technical report it cites; they are not formalised in Lean.
+[EG21] gives proof sketches of Theorems 1 to 3, with the details in the
+technical report it cites. The Lean statements hold for every *admissible*
+labelling, one that labels each state having a root goal with a position of
+the obligations of a root goal, for a non-empty set of patterns over $\F$ with
+their arities, and for closed terms. Patterns in Lean have the single variable
+$\omega$, so they are linear, as in Definition 2.
 [EG21] (Section 7) also states that evaluation takes $O(d(n + m))$ time, for
 $n$ symbols in $t$, $m$ matches and $d$ the maximal depth of a pattern, since
 reading the symbol at $p.L(s)$ takes $|L(s)|$ steps, and that the number of
@@ -273,7 +301,7 @@ transition gets the destination $(s_0, q)$.
 ```math algorithm
 \begin{algorithmic}[1]
 \Function{Destinations}{$s, f$}
-  \State $G \gets \mathit{unchanged} \cup \mathit{reduced}$ \Comment{Definition 11, without $\mathit{fresh}$}
+  \State $G \gets \mathit{unchanged} \cup \mathit{reduced}$ \Comment{Definition 6, without $\mathit{fresh}$}
   \State $K_1, \dots, K_n \gets$ the classes of $G$ under comparable announcement positions
   \State $D \gets [(\lift(K_1), \gcp(K_1)), \dots, (\lift(K_n), \gcp(K_n))]$
   \For{$i \gets 1, \dots, \#f$}
@@ -309,12 +337,26 @@ observed, which Sabre uses to find the configuration at which the matched
 pattern begins. It is part of a goal's identity, so two goals that differ only
 in this count give different states.
 
-<a id="conj-construction-in-merc"></a>**Conjecture 1 (construction in merc).** Theorems 1 to 3 hold for the automaton
-that SetAutomaton::new constructs with Definition 9 in place of Definition 7.
+<a id="thm-construction-in-merc"></a><a id="conj-construction-in-merc"></a>**Theorem 4 (construction in merc).** Theorems 1 to 3 hold for the automaton
+built with Definition 9 in place of Definition 7.
 
-This is open: the proofs of [EG21] are for the partition of Definition 7 and
-have not been redone for Definition 9. The construction does terminate for the
-machine-word encoding, for which the alternative below does not.
+More generally, they hold for every partition of the derivatives into the
+classes of a symmetric relation that contains dependency (Definition 7) and
+relates only goals that depend or have comparable announcement positions:
+such a class is a union of dependency classes, so distinct destinations still
+have disjoint obligation positions, and its least announcement position is
+$\gcp(K)$, so $\lift(K)$ has a root goal. This is proved in Lean as
+[`PartitionTheorems`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/SetAutomatonPartition.lean),
+and Definition 9 is such a relation by
+[`MercPartitionAdmissible`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/SetAutomatonPartition.lean).
+merc's label is admissible, so the Lean statements cover it. In Lean, a
+fresh goal is related to the goals with an obligation at its own position
+only. Destinations compares it with obligation positions comparable to $q$; the
+two agree since every obligation position other than $q$ is incomparable to
+$q$ (the invariant of [EG21], Proposition 2), but this agreement, and the
+symbol count that merc records in each announcement, are argued here and not
+in Lean. The construction terminates for the machine-word encoding, for which
+the alternative below does not.
 
 With `apma` set, SetAutomaton::new builds an *adaptive pattern matching
 automaton* instead: every transition has one destination at $\varepsilon$ with

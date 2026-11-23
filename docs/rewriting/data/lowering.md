@@ -1,8 +1,9 @@
 # Lowering
 
-Lowering is the last phase of [type checking](../../language/typechecking/index.md). It
-walks the typing produced by [sort inference](../../language/typechecking/sort-inference.md)
-and emits maximally shared terms ([Terms, Definition 2](../terms/aterms.md#def-maximal-sharing)), of type
+Lowering is the last phase of [type checking](../../language/typechecking/index.md), implemented in
+[`merc_lowering`](https://github.com/MERCorg/merc/tree/main/crates/language/lowering). It walks the typing produced by
+[sort inference](../../language/typechecking/sort-inference.md) and emits maximally shared terms
+([Terms, Definition 2](../terms/aterms.md#def-maximal-sharing)), of type
 [`DataExpression`](https://mercorg.github.io/merc/merc_data/),
 materializing the implicit coercions as explicit function applications: numeric
 up-casts become the Appendix-B constructor chains, and finite-to-unbounded
@@ -13,7 +14,7 @@ arbitrary-precision binary encoding, and all binders (`lambda`,
 `Mcrl2DataSpecification`,
 the conditional rewrite system ([Conditional rewriting, Definition 1](../rewriters/conditional-rewriting.md#def-conditional-rewrite-system)) of the specification's data
 equations, by
-[`DataSpecification::lower_data_specification`](https://mercorg.github.io/merc/merc_typecheck/).
+`lower_data_specification`.
 This page defines which ground instances of the polymorphic operations lowering
 generates (Definition 1).
 
@@ -94,9 +95,13 @@ the checker entirely: both routes converge on the same
 `Mcrl2DataSpecification`, and downstream code is oblivious to the
 provenance.
 
-Lowering is invoked *after* type checking rather than inside it, so callers
-that only need the typed intermediate representation pay nothing for the aterm
-lowering.
+The function symbols that lowering constructs itself, rather than reading
+them from a declaration, are the constructors of number literals, the
+coercions, and the constructors of container literals. Each is declared in one
+of the system-defined specification files
+([The system-defined specification, Definition 1](../../language/typechecking/system-specification.md#def-system-defined-specification)),
+and a test of `merc_lowering` checks every one of them, name and sort, against
+those declarations, so that the two cannot drift apart.
 
 ## Known divergences from the mCRL2 toolset
 

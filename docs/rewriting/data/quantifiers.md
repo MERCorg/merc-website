@@ -94,7 +94,7 @@ the variables kept satisfy it, and fresh names are checked against $V$,
 $\bar x$ and $\Rg_V(\sigma)$, which gives conditions 1 to 3 for the others.
 The body $\varphi(\rho \rhd \sigma)$ and its normal form $\psi$ are equal
 under every valuation, in particular under every valuation of $\bar x'$, by
-[Conditional rewriting, Theorem 1](../rewriters/conditional-rewriting.md#thm-soundness),
+the soundness assumption for the rewrite system,
 so the two binders are equal. Proved on paper only.
 
 ### Choices specific to merc
@@ -287,7 +287,7 @@ under $x \mapsto y$. Since `y` is in the range, the bound `y` is renamed to
 `exists y . g(y, y)`.
 
 Only the innermost rewriter and the
-[`JittyRewriter`](https://mercorg.github.io/merc/merc_sabre/struct.JittyRewriter.html),
+`JittyRewriter`,
 which share its machine ([Just-in-time rewriting](../rewriters/jitty.md#one-machine-for-both-rewriters)),
 do this. The jitty rewriter rewrites the free variables of such a binder before
 the rule applies ([Just-in-time rewriting, Definition 2](../rewriters/jitty.md#def-needed-argument)),

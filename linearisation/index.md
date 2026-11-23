@@ -1,6 +1,6 @@
 # Overview
 
-`merc_linearisation` turns a type-checked [`merc_typecheck::ProcessSpecification`](https://mercorg.github.io/merc/merc_typecheck/struct.ProcessSpecification.html)
+`merc_linearisation` turns a type-checked [`merc_process::ProcessSpecification`](https://mercorg.github.io/merc/merc_process/struct.ProcessSpecification.html)
 into a `LinearProcessSpecification` (LPS): a flat vector of process parameters
 plus a set of `sum d:D . c(d,p) -> a(f(d,p)) . P(g(d,p))`-shaped summands — the
 condition/action/effect form the rest of merc ([`merc_lts`](https://mercorg.github.io/merc/merc_lts/index.html), [`merc_explore`](https://mercorg.github.io/merc/merc_explore/index.html),
@@ -20,14 +20,14 @@ The obvious choice would be to lower every condition/action-argument/
 next-state expression into [`merc_data`](https://mercorg.github.io/merc/merc_data/index.html)'s aterm representation, the way
 lowering already does for a [`DataSpecification`](https://mercorg.github.io/merc/merc_typecheck/struct.DataSpecification.html)'s own data equations — it's what
 the rest of merc (the rewriter, the LTS explorer) eventually needs. Milestone 1 doesn't do this, for a mundane reason:
-[`ProcessSpecification`](https://mercorg.github.io/merc/merc_typecheck/struct.ProcessSpecification.html) doesn't expose a way to. It type checks a process
+[`ProcessSpecification`](https://mercorg.github.io/merc/merc_process/struct.ProcessSpecification.html) doesn't expose a way to. It type checks a process
 body's expressions and records their sorts in a span-keyed [`TypingInfo`](https://mercorg.github.io/merc/merc_typecheck/struct.TypingInfo.html) side
 table, but the expressions themselves stay as [`merc_syntax`](https://mercorg.github.io/merc/merc_syntax/index.html) syntax trees —
 there is no equivalent lowering for a process specification. Building one is
 real work (the process-body scope includes `sum`/`glob`/`proc`-parameter
 variables data lowering never has to deal with) and belongs to
-[`merc_typecheck`](https://mercorg.github.io/merc/merc_typecheck/index.html), not to a translator that just rearranges the expressions it's
-handed. So `LinearProcessSpecification` holds [`merc_syntax::DataExpr`](https://mercorg.github.io/merc/merc_syntax/type.DataExpr.html), and the
+[`merc_lowering`](https://mercorg.github.io/merc/merc_lowering/index.html), not to a translator that just rearranges the expressions it's
+handed (see [Specification type checking, From syntax to terms](https://mercorg.github.io/merc-website/developer/specification/#from-syntax-to-terms)). So `LinearProcessSpecification` holds [`merc_syntax::DataExpr`](https://mercorg.github.io/merc/merc_syntax/type.DataExpr.html), and the
 crate's printer renders it back to mCRL2 concrete syntax — good enough to feed
 to the FFI-backed real mCRL2 library (`tools/mcrl2`) as an interchange format, until that lowering exists
 and a native rewriter/enumerator makes a direct [`merc_explore::LPS`](https://mercorg.github.io/merc/merc_explore/trait.LPS.html) adapter

@@ -97,11 +97,8 @@ the values on top when the symbol is reached. The right-hand side of
 
 In merc a program is a
 [`TermStack`](https://mercorg.github.io/merc/merc_sabre/utilities/struct.TermStack.html)
-of [`Instruction`](https://mercorg.github.io/merc/merc_sabre/utilities/enum.Instruction.html)s,
-which also instantiates the sides of conditions. An instruction can also be a
-hook, which the machine hands to its scheduler; the innermost rewriter has
-none, and the [jitty rewriter](jitty.md#one-machine-for-both-rewriters) uses
-hooks to suspend arguments.
+of `Instruction`s,
+which also instantiates the sides of conditions.
 
 ## The rewriting machine
 

@@ -18,14 +18,10 @@ symbol prescribes, after
 > (WRS 2001), ENTCS 57, pp. 41–63.
 > [DOI](https://doi.org/10.1016/S1571-0661(04)00267-1)
 
-This page defines strategies and how merc generates them (Definitions 1 to 4),
-jitty normalisation (Definition 5) and its correctness (Theorems 1 and 2), and
-then how
-[`JittyRewriter`](https://mercorg.github.io/merc/merc_sabre/struct.JittyRewriter.html)
-and
-[`InnermostRewriter`](https://mercorg.github.io/merc/merc_sabre/struct.InnermostRewriter.html)
-of [`merc_sabre`](https://mercorg.github.io/merc/merc_sabre/index.html)
-implement it with one stack machine. It assumes
+This page defines strategies and jitty normalisation (Definitions 1 to 5), and
+states their correctness (Theorems 1 and 2). The jitty rewriter is not exposed
+by the current `merc_sabre` crate; [Innermost rewriting](innermost.md)
+describes the current implementation. It assumes
 [Conditional rewriting, Definitions 1 and 2](conditional-rewriting.md#def-conditional-rewrite-system)
 and [The set automaton, Definition 1](set-automaton.md#def-position).
 
@@ -194,11 +190,11 @@ Neither theorem is formalised in Lean; Theorem 2 rests on the proof idea
 above. A jitty normalisation can terminate where innermost rewriting does not,
 as for `exp` above.
 
-## The implementation in merc
+## Previous implementation in merc
 
-[`JittyRewriter`](https://mercorg.github.io/merc/merc_sabre/struct.JittyRewriter.html)
-generates the strategy of every symbol with rules (Definition 3) and keeps those
-of the lazy symbols (Definition 4). Three kinds of symbol stay eager regardless:
+The following implementation details describe a former merc version. Its
+`JittyRewriter` generated the strategy of every symbol with rules (Definition 3)
+and kept those of the lazy symbols (Definition 4). Three kinds of symbol stay eager regardless:
 constants, symbols whose rules apply them to different numbers of arguments
 (higher-order application), and the machine-word operations that are
 [evaluated natively](../data/machine-numbers.md#machine-word-encoding), which need all
@@ -208,9 +204,9 @@ its arguments are.
 
 ### One machine for both rewriters
 
-`JittyRewriter` and
+The former `JittyRewriter` and
 [`InnermostRewriter`](https://mercorg.github.io/merc/merc_sabre/struct.InnermostRewriter.html)
-are the same rewriting machine, which differ only in when they rewrite the
+used the same rewriting machine, differing only in when they rewrote the
 arguments of a symbol, so that comparing them measures the strategies and
 nothing else. The innermost rewriter rewrites every argument, from left to
 right, before the symbol is matched; the jitty rewriter runs the strategy of a
@@ -288,7 +284,7 @@ right-hand side asks for is never rewritten, and costs nothing but its slot.
 
 Rewrite steps, symbol comparisons, condition cache hits, and the number of
 applications of every rule are counted by
-[`RewriteMetrics`](https://mercorg.github.io/merc/merc_sabre/struct.RewriteMetrics.html),
+`RewriteMetrics`,
 which `merc_sabre` only gathers when its `metrics` feature is enabled, since
 counting slows down every step. Each rewriter returns the metrics of its last
 rewrite through `metrics`. The `merc-rewrite` tool, built with its `metrics`

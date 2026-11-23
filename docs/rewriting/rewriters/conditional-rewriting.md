@@ -2,7 +2,7 @@
 
 This page defines conditional rewriting as merc's rewriters implement it
 (Definitions 1 to 3) and states the theorems on it that are proved in Lean
-(Theorems 1 to 4). In merc, a system is a
+(Theorems 1 to 3). In merc, a system is a
 [`RewriteSpecification`](https://mercorg.github.io/merc/merc_sabre/struct.RewriteSpecification.html)
 of [`Rule`](https://mercorg.github.io/merc/merc_sabre/struct.Rule.html)s with
 [`Condition`](https://mercorg.github.io/merc/merc_sabre/struct.Condition.html)s,
@@ -26,44 +26,37 @@ $v_i\sigma$, and $t'$ replaces that subterm by $r\sigma$. A *normal form* is a
 term that does not rewrite. The system is *terminating* if no term admits an
 infinite sequence of rewrite steps.
 
-<a id="def-model"></a>**Definition 3 (model).** An algebra $A$ for the signature is a *model* of the
-system if every rule holds in $A$ under every valuation that satisfies its
-conditions. Its normal forms are *injective* in $A$ if distinct normal forms of
-the same sort have distinct values; this combines sufficient completeness
-(normal forms are constructor terms) with no confusion (the model has no junk).
+<a id="def-confluence"></a>**Definition 3 (confluence).** A system is *locally confluent* if any two
+terms that a term rewrites to in one step rewrite, in zero or more steps, to a
+common term. It is *confluent* if this holds for any two terms that a term
+rewrites to in zero or more steps.
 
 The data equations of a specification are such a system, with the intended
 interpretation of the data types as model, and a rewriter computes normal forms
 of data expressions. [Lowering](../data/lowering.md) produces this system from the data
 equations of a specification.
 
-## Soundness, termination and confluence
+## Termination and confluence
 
-<a id="thm-soundness"></a>**Theorem 1 (soundness).** If $A$ is a model, then $t$ rewriting to $t'$ in any
-number of steps implies that $t$ and $t'$ have the same value in $A$, under every
-valuation.
-
-<a id="thm-termination"></a>**Theorem 2 (termination).** A system is terminating if some measure into a
+<a id="thm-termination"></a>**Theorem 1 (termination).** A system is terminating if some measure into a
 well-founded order decreases with every rewrite step. In particular, it is
-terminating if there is an algebra whose operations are strictly monotone in
+terminating if there is an interpretation whose operations are strictly monotone in
 every argument, over a well-founded order, in which every rule strictly
 decreases the value of its left-hand side to that of its right-hand side.
 
-<a id="thm-confluence"></a>**Theorem 3 (confluence).** If $A$ is a model, the system is terminating and its
-normal forms are injective in $A$, then the system is confluent.
+<a id="thm-newman"></a>**Theorem 2 (Newman's lemma).** A terminating, locally confluent system is
+confluent.
 
-<a id="thm-unique-normal-forms"></a>**Theorem 4 (unique normal forms).** Under the assumptions of Theorem 3, every term
-has exactly one normal form, and by Theorem 1 its value in $A$ is the value of the
-term: the rewrite system computes the model.
+<a id="thm-unique-normal-forms"></a>**Theorem 3 (unique normal forms).** In a terminating, confluent system every
+term has exactly one normal form.
 
-Theorems 1 to 4 are proved in Lean, without `sorry`, in the
-[`MercLib/Rewriting`](https://github.com/MERCorg/merc-verified/tree/main/MercLib/Rewriting)
+Theorems 1 to 3 are proved in Lean, without `sorry`, in the
+[`MercLib/Theory/Rewriting`](https://github.com/MERCorg/merc-verified/tree/main/MercLib/Theory/Rewriting)
 library of merc-verified. Its definitions are stated in human-vetted files, and
 the theorems are in the generated proof files:
 
 | theorem | Lean |
 |---|---|
-| Theorem 1 | [`Steps.eval_eq`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Rewriting/Proofs/Soundness_Proofs.lean), for [`Model`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Rewriting/Soundness.lean) |
-| Theorem 2 | [`terminating_of_measure` and `terminating_of_interpretation`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Rewriting/Proofs/Termination_Proofs.lean), for [`Terminating`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Rewriting/Rewrite.lean) and [`Decreasing`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Rewriting/Termination.lean) |
-| Theorem 3 | [`confluent_of_model`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Rewriting/Proofs/Confluence_Proofs.lean), for [`NormalFormsInjective`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Rewriting/Confluence.lean) |
-| Theorem 4 | [`existsUnique_normalForm`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Rewriting/Proofs/Confluence_Proofs.lean) |
+| Theorem 1 | [`terminating_of_measure` and `terminating_of_interpretation`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Proofs/Termination_Proofs.lean), for [`Terminating`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Rewrite.lean) and [`Decreasing`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Termination.lean) |
+| Theorem 2 | [`confluent_of_locallyConfluent`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Proofs/Confluence_Proofs.lean), for [`LocallyConfluent` and `Confluent`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Confluence.lean) |
+| Theorem 3 | [`existsUnique_normalForm`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Proofs/Confluence_Proofs.lean) |
