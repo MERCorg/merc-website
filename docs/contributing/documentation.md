@@ -119,8 +119,10 @@ Other items are named sparingly, in a code span.
 - Papers: cite them with their own definition and theorem numbers, and link the
   DOI in the References section.
 
-The same rules apply the other way around. A rustdoc comment or a Lean docstring
-cites the paper a definition comes from, and links the website section only for
-definitions that originate in merc, since the website is then their only written
-definition. They never repeat the explanation of the website.
+In the other direction, a rustdoc comment or a Lean docstring cites the paper a
+definition comes from, and never repeats the explanation of the website. A Lean
+docstring links the website section only for definitions that originate in
+merc, since the website is then their only written definition. The Rust code
+does not reference the website, neither in comments nor in a `README.md` that is
+included as crate documentation, since rustdoc does not check external links.
 

@@ -20,7 +20,6 @@ this repository:
 |---|---|---|---|
 | [MERCorg/merc](https://github.com/MERCorg/merc) | `../merc` | Rust implementation: crates, tools, flags, behaviour | rustdoc at <https://mercorg.github.io/merc/> |
 | [MERCorg/merc-verified](https://github.com/MERCorg/merc-verified) | `../merc-verified` | Lean 4 formalisations: definitions and proved theorems (`MercLib/`, `MercVerified/`) | source on GitHub; doc-gen4 site not yet live |
-| verified-machine-numbers | `../verified-machine-numbers` | Lean 4 formalisation of mCRL2's machine-number sorts | not published; do not link without asking |
 
 When a page states what the code does or what is proved, check it against the
 source above rather than against another page. The code and the Lean files
@@ -40,23 +39,21 @@ What belongs where, following `docs/contributing/documentation.md`:
 
 ## Layout
 
-- `docs/index.md` — landing page.
-- `docs/tools/` — usage of the command-line tools.
-- `docs/language/` — parsing, type checking and specifications.
-- `docs/rewriting/` — `terms/`, `rewriters/` and `data/`.
-- `docs/model-checking/` — PBES, symmetry, parity games and symbolic solving.
+The directories under `docs/` mirror the groups in `nav`.
+
 - `docs/benchmarks/` — all measured results (timings, node and step counts),
   since they change with the code; other pages state the design and link here.
-- `docs/contributing/` — development guidelines, testing, documentation
-  conventions, and release and publishing procedures.
-
-The directories under `docs/` mirror the groups in `nav`. `merc` and
-`merc-verified` cite page URLs, so moving a page needs an entry in the
-`redirects` table of `zensical.toml`.
 - `docs/stylesheets/extra.css` — site CSS, including the `.latex-math-block`
   classes the math plugin emits.
 - `linearisation/` — draft pages not yet under `docs/` or in `nav`.
 - `site/` — build output (gitignored); never edit it.
+
+## When instructions and code disagree
+
+If these instructions name a file, command or item that does not exist, or describe the code
+differently from how it is, follow the code and list each mismatch in your final reply. This does
+not apply to rules, contracts and specifications: code that violates one of those is a defect to
+report, not a reason to ignore the rule.
 
 ## Commands
 
@@ -112,15 +109,9 @@ follows them.
   `CLAUDE.md` only imports it (`@AGENTS.md`) for Claude Code; other agents
   read `AGENTS.md` directly. Edit this file, never `CLAUDE.md`.
 - Skills live in `.agents/skills/<name>/SKILL.md` (frontmatter with `name`
-  and `description`, then Markdown). `.claude/skills` is a symlink to the same
-  directory for Claude Code. Add new skills under `.agents/skills/` only.
-  Load the matching skill before starting a task it covers.
+  and `description`, then Markdown). List them with
+  `grep -H "^description:" .agents/skills/*/SKILL.md` and read every matching
+  skill before starting a task. Add new skills there only; links that register
+  them natively, such as `.claude/skills`, are local.
 - `.claude/agents/docs-reviewer.md` is a thin Claude Code subagent that runs
   the `review-docs` skill; the skill is the source of the review rules.
-
-| skill | use it to |
-|---|---|
-| `write-docs` | write or edit a page: house style (`style.md`), structure, definitions and theorems, linking to rustdoc and Lean, adding a page to `nav` |
-| `review-docs` | review new or edited pages for correctness against the sources, consistency and house style (read-only) |
-| `docs-check` | run the CI checks locally: strict build, orphaned pages, link check, and the advisory style lint |
-| `docs-preview` | set up the environment and serve a live preview |

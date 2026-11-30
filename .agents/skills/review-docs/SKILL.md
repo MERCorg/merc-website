@@ -107,10 +107,9 @@ instead of linking to it.
 A page of another type (section index, tool, benchmark, contributing) is
 checked against its shape in the "Page types" table of `style.md` instead.
 
-**6. Register (R1 to R8).** Run
-`.agents/skills/docs-check/style-lint.sh <pages>` for the mechanical part
-(em-dashes, fillers, bold outside labels, missing References), then read for
-what a script cannot see: second person, rhetorical contrast and
+**6. Register (R1 to R8).** Grep the pages for the mechanical part
+(em-dashes, the fillers of R3, bold outside statement labels, a missing
+`## References`), then read for what grep cannot see: second person, rhetorical contrast and
 anthropomorphism (R4), emphasis used for stress (R5), two names for one
 concept (R6), unlabelled or oversized examples (R7), references quoted in the
 abstract instead of a References section (R8). Report a recurring violation

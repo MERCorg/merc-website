@@ -209,6 +209,6 @@ than dropping the link.
 
 Reread the page once against `style.md` as its intended reader: can they stop
 after each layer, and is every sentence needed? Then run the `docs-check`
-skill (strict build, orphaned pages, link check, style lint), and for
+skill (strict build, orphaned pages, link check), and for
 substantial changes the `review-docs` skill. Report which Lean and code
 claims you verified and which you could not.
