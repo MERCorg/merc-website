@@ -5,7 +5,7 @@ The goal of the `merc` project is to provide a generic set of libraries and tool
 We aim to demonstrate efficient and correct implementations using (safe) Rust. The main focus is on clean interfaces to allow the libraries to be reused as well. The toolset supports and is tested on all major platforms: Linux, macOS and Windows.
 
 !!! note "Announcement"
-    The release `v2.0` of `merc` has been published in June 2026, and is available to download on the Github [releases](https://github.com/MERCorg/merc/releases) page. The corresponding crates have also been published on [crates.io](https://crates.io/users/mlaveaux). This release comes with a lot of general improvements, and the addition of the `merc-lps` tool for exploring linear process specifications.
+    The release `v3.0` of `merc` has been published in November 2026, and is available to download on the Github [releases](https://github.com/MERCorg/merc/releases) page. The corresponding crates have also been published on [crates.io](https://crates.io/users/mlaveaux). This release introduces symbolic exploration and model checking capabilities based on [OxiDD](https://github.com/oxidd/oxidd).
 
 # Overview
 
