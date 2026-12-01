@@ -101,10 +101,7 @@ real systems:
   currently enabled. A model that needs more lookahead than configured can
   make a reachable output look temporarily unreachable; this is a tuning
   knob the adapter negotiates as part of the session, not a hidden
-  limitation. A tool implementation may additionally cap how large its own
-  internal state set is allowed to grow, as a local safety valve against a
-  model whose reachable set turns out to be unbounded — but that cap, unlike
-  the lookahead depth, is not something the protocol itself negotiates.
+  limitation.
 - **Tolerance for reordering.** A real adapter sitting between the tool
   and the SUT can observe and report an input before it has finished
   reporting a causally-earlier output, especially if the adapter itself

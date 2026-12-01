@@ -21,7 +21,8 @@ Every message has a string field `type`. Requests and reported observations
 carry a sender-chosen string `id`; acknowledgements, warnings, errors and
 replies carry the `id` they answer in `in_reply_to`. A receiver ignores
 unknown fields, for forward compatibility, and answers an unknown `type`
-with an `error` of code `unknown_type`.
+with an `error` of code `unknown_type` but otherwise ignores the message and
+keeps the connection open.
 
 ## Action encoding
 
@@ -105,7 +106,8 @@ the session:
 The fields `type`, `role` and `protocol_version` are required in both
 directions; the others are recommended. After both `hello` messages the
 session is *ready*, and a message of another type sent earlier is answered
-with `not_ready`. A tool that cannot honour the configuration answers with
+with `not_ready`. A `hello` received once the session is ready is answered
+with `invalid_request` and otherwise ignored. A tool that cannot honour the configuration answers with
 `unsupported_config`, and one with an incompatible version with
 `protocol_mismatch`, and closes the connection.
 
@@ -119,9 +121,9 @@ with `not_ready`. A tool that cannot honour the configuration answers with
 ### Session control
 
 `{ "type": "heartbeat" }`, with an optional integer `seq`, may be sent by
-either peer at any time. Each peer sends some message at least every
-`heartbeat_interval_ms`, and considers the other lost after
-`heartbeat_timeout_ms` without one.
+either peer once the session is ready. From then on, each peer sends some
+message at least every `heartbeat_interval_ms`, and considers the other lost
+after `heartbeat_timeout_ms` without one.
 
 `{ "type": "reset", "id": "r-1" }` returns the MBT tool to the initial state
 of the LPS. The tool discards its queue and its early set without answering
@@ -195,6 +197,7 @@ is free text.
 | `protocol_mismatch` | the `protocol_version` values are incompatible |
 | `unsupported_config` | the tool cannot honour the configuration |
 | `not_ready` | the message arrived before the handshake completed |
+| `invalid_request` | the message is not valid in the current session phase, such as a second `hello` |
 | `lps_unavailable` | the tool could not load the LPS |
 | `input_not_enabled` | the reported input is not enabled; an adapter error |
 | `output_unprocessed` | an early output expired; a conformance failure |
@@ -284,10 +287,17 @@ The timers of the early set are the only events outside the queue.
   `quiescence_unexpected` for $i$ and leaves $S$ unchanged. Quiescence never
   enters the early set, because a missing output is a definite failure.
 
-*Re-evaluation* of the early set scans its entries in insertion order. An
-entry $(i, a)$ with $a \in \mathit{out}_k(S)$ is removed, its timer is
-cancelled, $S := S \cdot a$, and the tool sends `ack` for $i$. The scan
-repeats until no entry matches, since one match can enable another.
+*Re-evaluation* of the early set repeatedly takes the first entry
+$(i, a)$, in insertion order, with $a \in \mathit{out}_k(S)$: the entry is
+removed, its timer is cancelled, $S := S \cdot a$, and the tool sends `ack`
+for $i$. It stops when no entry matches. Since one match can enable another,
+and can also disable one by narrowing $S$, each step restarts from the first
+entry rather than continuing after the matched one. When several entries
+match, the earliest observed output is therefore applied first, which keeps
+the reconstructed trace as close as possible to the order in which the
+adapter reported the outputs. The choice is greedy: a different order could
+occasionally match more entries, but searching for it is exponential and
+would mask further non-conformance.
 
 When the timer of an entry expires while the entry is in the early set, the
 entry is removed, $S$ is unchanged, and the tool sends `error`
