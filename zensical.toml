@@ -73,6 +73,9 @@ nav = [
       "model-checking/parity-games/strategy-improvement.md",
       "model-checking/parity-games/exponential-constructions.md",
     ] },
+    { "Exploration" = [
+      "model-checking/exploration/explicit-exploration.md",
+    ] },
     { "Symbolic" = [
       "model-checking/symbolic/decision-diagrams.md",
       "model-checking/symbolic/ldd.md",
