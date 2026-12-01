@@ -15,8 +15,7 @@ strategy of one player until it is optimal [VJ00]. This page gives the
 definitions and theorems that strategy improvement rests on: play values, best
 responses and improving edges (Definitions 1 to 7, Theorems 1 to 3). It assumes
 parity games, strategies and winning, [Parity games, Definitions 1 to
-9](parity_games.md#def-parity-game). [Exponential lower bounds](exponential-constructions.md) shows how the classic
-rules are forced to take exponentially many iterations.
+9](parity_games.md#def-parity-game).
 
 ## Overview
 
@@ -55,7 +54,7 @@ Given as pseudocode below:
   \EndLoop
 \EndFunction
 \Statex
-\Function{SwitchAll}{$\sigma, \bar\sigma, \Xi_\sigma, I_\sigma$} \Comment{VJ, \texttt{--solver vj-si}}
+\Function{SwitchAll}{$\sigma, \bar\sigma, \Xi_\sigma, I_\sigma$} \Comment{VJ}
   \State \Return $\sigma$ with every $v$ switched to its $\Xi_\sigma$-best edge in $I_\sigma(v)$
 \EndFunction
 \end{algorithmic}
@@ -67,7 +66,7 @@ open question is the *number of iterations*, which depends on the
 
 ## Definitions {#definitions}
 
-The notation follows [VJ00] and [vDLM24]: $\bar\sigma$ is Odd's best response
+The notation follows [VJ00]: $\bar\sigma$ is Odd's best response
 to Even's strategy $\sigma$, and $\Xi_\sigma$ (or $\Xi$) its valuation.
 Parity games $\G = (V, V_0, V_1, E, \mathrm{pr})$ with vertices
 $V = \{0, \ldots, n-1\}$ and successors $\succs(v)$ are
@@ -181,32 +180,6 @@ polynomial time by one-player switch-all ([VJ00] Section 6).
 
 Theorem 3 is what [`BestResponse`](#best-responses) below relies on.
 
-## Improvement rules and their worst case
-
-Switch-all is the usual rule. Friedmann [Fri11] built games on which
-switch-all, switch-best and the other standard rules need exponentially many
-iterations ([Exponential lower bounds for strategy improvement, Theorem 1](exponential-constructions.md#thm-friedmann)). The
-trick is always the same: a vertex sees an edge that looks better under the
-*current* values, which are computed against the current, poor $\sigma$. It
-switches there, and that switch has to be undone later.
-
-### Symmetric strategy improvement {#symmetric-strategy-improvement}
-
-Schewe, Trivedi and Varghese [STV15] use the opponent's view to choose better
-switches. They keep a strategy for each player, $\sigma$ and $\tau$, and the
-optimal counter-strategy to each: $\bar\sigma$, Odd's best response to
-$\sigma$, and $\bar\tau$, Even's best response to $\tau$. Even then only makes
-improving switches that agree with $\bar\tau$, and Odd only those that agree
-with $\bar\sigma$. Following $\bar\tau$ steers away from Friedmann's traps,
-because it knows where the good cycles for Even are against Odd's play.
-
-Van Dijk, Loho and Maat [vDLM24] showed that symmetric strategy improvement
-(SSI) is still exponential, for any rule of which allowed switches to take
-([Exponential lower bounds for strategy improvement, Theorem 2](exponential-constructions.md#thm-van-dijk-loho-maat)).
-Their construction keeps Odd's strategy $\tau$ *poor*: the optimal
-counter-strategy to a poor strategy can itself be poor, and so steer Even into
-a trap of its own.
-
 ## Computing a valuation
 
 The vertices whose plays share the cycle maximum $\lambda$ form a tree rooted at
@@ -292,6 +265,3 @@ equally good better successors, the first one is taken.
 | | reference |
 |---|---|
 | [VJ00] | J. Vöge and M. Jurdziński. *A Discrete Strategy Improvement Algorithm for Solving Parity Games.* CAV 2000, LNCS 1855, pages 202–215. |
-| [STV15] | S. Schewe, A. Trivedi and T. Varghese. *Symmetric Strategy Improvement.* ICALP 2015, Part II, LNCS 9135, pages 388–400. doi:10.1007/978-3-662-47666-6_31. arXiv:1501.06484. |
-| [vDLM24] | T. van Dijk, G. Loho and M. T. Maat. *The Worst-Case Complexity of Symmetric Strategy Improvement.* CSL 2024. arXiv:2309.02223. |
-| [Fri11] | O. Friedmann. *Exponential Lower Bounds for Solving Infinitary Payoff Games and Linear Programs.* PhD thesis, LMU Munich, 2011. |

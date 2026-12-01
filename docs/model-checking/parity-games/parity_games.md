@@ -4,8 +4,8 @@ This page defines parity games, strategies, plays and winning, and attractors,
 following Section 2 of Friedmann and Lange [FL09], as they are formalised in Lean
 in the `MercLib/ParityGame` library of
 [merc-verified](https://github.com/MERCorg/merc-verified) (Definitions 1 to 9).
-The other pages of this section, [Strategy improvement](strategy-improvement.md) and
-[Exponential lower bounds](exponential-constructions.md), build on them. The parity game solvers of merc are in the
+The other page of this section, [Strategy improvement](strategy-improvement.md),
+builds on them. The parity game solvers of merc are in the
 [`merc_vpg`](https://mercorg.github.io/merc/merc_vpg/index.html) crate.
 
 ## Games
