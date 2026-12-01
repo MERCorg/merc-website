@@ -13,7 +13,8 @@ transition of the process, it adds a reference to an auxiliary propositional
 variable that identifies that transition. The solver then reads the transitions
 that the evidence for the solution depends on off these variables, and turns
 them into a witness or a counter-example, typically as a labelled transition
-system.
+system. [Evidence generation](evidence.md) describes how merc solves such a PBES
+and extracts the evidence.
 
 ## The encoding
 
