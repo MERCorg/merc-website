@@ -244,7 +244,13 @@ n == 5 && m == n
 ```
 
 resolves without search: binding `n` turns the second conjunct into
-`m == 5`, which the next iteration picks up.
+`m == 5`, which the next iteration picks up. The term $e$ may mention the
+other variables of the quantifier, as long as it does not mention $x$, so
+that `m == n` over both `m` and `n` binds `m` to `n`. A communication of
+the linearisation creates such equations between the arguments of the
+actions that communicate. In `m == n && n == 5` the value of `m` is `n`
+when it is bound, so the values are resolved along the bindings at the end,
+which gives `5` for both.
 
 ### Gap: a one-point conjunct exposed during the search
 

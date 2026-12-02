@@ -37,6 +37,19 @@ nav = [
     { "Specification" = [
       "language/specification/index.md",
     ] },
+    { "Linearisation" = [
+      "language/linearisation/index.md",
+      { "Theory" = [
+        "language/linearisation/theory/processes.md",
+        "language/linearisation/theory/normal-forms.md",
+      ] },
+      { "Implementation" = [
+        "language/linearisation/implementation/preprocessing.md",
+        "language/linearisation/implementation/normal-forms.md",
+        "language/linearisation/implementation/linear-process.md",
+        "language/linearisation/implementation/options.md",
+      ] },
+    ] },
   ] },
   { Rewriting = [
     { "Terms" = [
