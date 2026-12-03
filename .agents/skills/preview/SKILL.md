@@ -1,9 +1,9 @@
 ---
-name: docs-preview
+name: preview
 description: Set up the local environment and run a live-reloading preview of the merc-website docs (Zensical/Material). Use when the user wants to serve, preview, or "see" the docs locally, or is starting fresh work on this repo and needs the environment working.
 ---
 
-# docs-preview
+# preview
 
 Gets the Zensical dev server running against this repo's docs so changes can
 be previewed live at `http://127.0.0.1:8000`.
@@ -59,5 +59,5 @@ be previewed live at `http://127.0.0.1:8000`.
 
 - `zensical build` (no `serve`) does a one-shot static build into `site/` —
   use that instead if the goal is just to confirm the site builds, and
-  prefer the `docs-check` skill if the goal is to validate correctness
+  prefer the `check` skill if the goal is to validate correctness
   (strict build + link check) rather than preview.

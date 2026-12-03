@@ -1,9 +1,9 @@
 ---
-name: docs-check
+name: check
 description: Validate the merc-website docs the same way CI does before pushing or opening a PR — strict Zensical build, link check, and orphaned-page detection. Use after editing or adding pages under docs/, or when the user asks to check/validate the docs, check for broken links, or check the nav.
 ---
 
-# docs-check
+# check
 
 Reproduces what `.github/workflows/doc.yml` does on push/PR, locally, plus
 one check CI doesn't do (orphaned pages missing from the nav). Run this
@@ -12,7 +12,7 @@ before telling the user docs changes are ready.
 Assumes the environment is already set up (submodules, LaTeX tools,
 `.venv` with `requirements.txt` installed). If the build fails on missing
 modules, plugins or LaTeX binaries, run the setup steps of the
-`docs-preview` skill first.
+`preview` skill first.
 
 ## Steps
 
@@ -25,8 +25,7 @@ modules, plugins or LaTeX binaries, run the setup steps of the
    ```
 
    Fix any reported errors before continuing. The strict build does not
-   check that rustdoc or Lean links point at existing items; step 3 does,
-   and the `review-docs` skill checks them against the local checkouts.
+   check external links; step 3 does.
 
 2. **Orphaned pages** — every file under `docs/` should be reachable from
    the `nav` array in `zensical.toml`. `zensical build --strict` does not
@@ -39,24 +38,13 @@ modules, plugins or LaTeX binaries, run the setup steps of the
    ```
 
    Any path this prints exists in `docs/` but has no nav entry in
-   `zensical.toml` — either add it to `nav` (see the `write-docs` skill)
+   `zensical.toml` — either add it to `nav` (see the `style` skill)
    or confirm with the user it's intentionally unlisted (e.g. a page only
    reached via direct link).
 
-3. **Link check** — CI runs `lychee` on the Markdown sources in `docs/`
-   (not on `site/`), including the external rustdoc and Lean links, with
-   `.lycheeignore` excluding hosts that reject non-browser clients. If
-   `lychee` is available locally, run it with the arguments of the
-   link-check step in `.github/workflows/doc.yml`:
-
-   ```bash
-   command -v lychee >/dev/null && lychee --no-progress --max-retries 3 --retry-wait-time 5 --include-fragments ./docs
-   ```
-
-   If `lychee` isn't installed, skip this step and say so explicitly rather
-   than claiming links were checked — CI will still catch it, but the user
-   should know it wasn't verified locally. Don't install a new global tool
-   without asking first.
+3. **Link check** — if `lychee` is installed, run it with the arguments of
+   the link-check step in `.github/workflows/doc.yml`. If it is not, skip
+   this step and say so; do not install it without asking.
 
 ## Reporting
 

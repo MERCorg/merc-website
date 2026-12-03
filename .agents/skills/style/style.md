@@ -1,7 +1,7 @@
 # House style of the merc documentation
 
-The single source of the writing rules. `write-docs` applies them,
-`review-docs` checks them and cites them by number (S1 to S7, R1 to R8), and
+The single source of the writing rules. The `style` skill applies them,
+the `reviewer` subagent checks them and cites them by number (S1 to S7, R1 to R8), and
 `docs/contributing/documentation.md` is their public summary.
 
 The aim is documentation that is **precise but not overwhelming**: every
@@ -40,8 +40,8 @@ knows the mathematics without having seen a Rust name.
 
 **S2. One topic, bounded length.** A page covers one concept or one
 algorithm. About 300 lines is the soft limit. A longer page is split by
-topic, or loses what belongs elsewhere: measured results go to
-`docs/benchmarks/`, per-item behaviour to rustdoc, usage to `docs/tools/`.
+topic, or loses what belongs elsewhere: a comparison that several pages cite goes
+to `docs/benchmarks/`, per-item behaviour to rustdoc, usage to `docs/tools/`.
 
 **S3. A statement earns its number.** A definition is numbered only if it is
 used later on the page or linked from another page. A notion used once is
@@ -157,5 +157,5 @@ rules and have their own shape:
 |---|---|---|
 | section index | `index.md` of a section | one paragraph on what the section covers; the pages in reading order with one sentence each; an architecture overview (phases, crates, data flow) when the section has one |
 | tool page | `docs/tools/` | what the tool or option does; synopsis; options; one worked command; a link to the concept page for the method |
-| benchmark page | `docs/benchmarks/` | setup (machine, version, inputs, command); tables; one paragraph on what the numbers show; a link back to the design they measure |
+| benchmark page | `docs/benchmarks/`, only for a comparison that several pages cite; a measurement behind one claim stays on that claim's page | setup (machine, version, inputs, command); tables; one paragraph on what the numbers show; a link back to the design they measure |
 | contributing page | `docs/contributing/` | procedures as numbered steps, conventions as rules with their reason |
