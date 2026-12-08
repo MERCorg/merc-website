@@ -41,7 +41,7 @@ knows the mathematics without having seen a Rust name.
 **S2. One topic, bounded length.** A page covers one concept or one
 algorithm. About 300 lines is the soft limit. A longer page is split by
 topic, or loses what belongs elsewhere: a comparison that several pages cite goes
-to `docs/benchmarks/`, per-item behaviour to rustdoc, usage to `docs/tools/`.
+to the `benchmarks.md` page of its section, per-item behaviour to rustdoc, usage to `docs/tools/`.
 
 **S3. A statement earns its number.** A definition is numbered only if it is
 used later on the page or linked from another page. A notion used once is
@@ -75,9 +75,9 @@ number. Rust names do not appear inside a definition or a theorem.
   the section:
 
   ```markdown
-  <a id="thm-correctness"></a>**Theorem 1 (correctness).** H-B returns the
-  winner of every vertex. Proved in Lean as
-  [`HBCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/ParityGame/HybridSI/Correctness.lean),
+  <a id="thm-correctness"></a>**Theorem 1 (correctness).** The solver returns
+  the winner of every vertex. Proved in Lean as
+  [`SolverCorrect`](https://github.com/MERCorg/merc-verified/blob/main/<path>.lean),
   for runs with fuel $|V|^{|V|} + 1$.
   ```
 
@@ -148,6 +148,19 @@ After:
 > decision holds in every extension of $\mathcal G$ (Theorem 1), so
 > exploration stops as soon as the initial vertex is decided.
 
+## Layout
+
+The site has four parts, each a folder of `docs/` and an entry of `nav`:
+
+| part | folder | reader |
+|---|---|---|
+| Tools | `docs/tools/` | someone running merc |
+| Design | `docs/design/<area>/<section>/` | someone who wants to know what merc computes and why it is correct; the areas are `language`, `rewriting` and `model-checking` |
+| Contributing | `docs/contributing/` | someone preparing a pull request |
+| Maintainer | `docs/maintainer/` | someone releasing merc or running its infrastructure |
+
+Concept pages, section indexes and benchmark pages are in Design.
+
 ## Page types
 
 S1 to S7 describe concept pages. The other kinds of page keep the register
@@ -157,5 +170,6 @@ rules and have their own shape:
 |---|---|---|
 | section index | `index.md` of a section | one paragraph on what the section covers; the pages in reading order with one sentence each; an architecture overview (phases, crates, data flow) when the section has one |
 | tool page | `docs/tools/` | what the tool or option does; synopsis; options; one worked command; a link to the concept page for the method |
-| benchmark page | `docs/benchmarks/`, only for a comparison that several pages cite; a measurement behind one claim stays on that claim's page | setup (machine, version, inputs, command); tables; one paragraph on what the numbers show; a link back to the design they measure |
+| benchmark page | `benchmarks.md` in the section it measures, only for a comparison that several pages cite; a measurement behind one claim stays on that claim's page | setup (machine, version, inputs, command); tables; one paragraph on what the numbers show; a link back to the design they measure |
 | contributing page | `docs/contributing/` | procedures as numbered steps, conventions as rules with their reason |
+| maintainer page | `docs/maintainer/` | as a contributing page, for work that needs rights on the repositories or is done once per release |

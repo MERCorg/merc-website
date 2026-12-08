@@ -5,3 +5,5 @@ __pycache__
 # Ignore the generated site
 site/
 .cache/
+# Rendered LaTeX, kept between runs by the latex_math extension
+.latex-math-cache/

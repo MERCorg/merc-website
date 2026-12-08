@@ -9,110 +9,119 @@ extra_css = ["stylesheets/extra.css"]
 nav = [
   { Home = "index.md" },
   { Tools = [
+    "tools/index.md",
     "tools/reordering.md",
     "tools/mbt-protocol.md",
     "tools/mbt-messages.md",
   ] },
-  { Language = [
-    { "Parsing" = [
-      "language/parsing/disambiguation.md",
-      "language/parsing/performance.md",
-      "language/parsing/precedence.md",
-      "language/parsing/source_map.md",
-    ] },
-    { "Type Checking" = [
-      "language/typechecking/index.md",
-      "language/typechecking/name-resolution.md",
-      "language/typechecking/desugaring.md",
-      "language/typechecking/signature.md",
-      "language/typechecking/system-specification.md",
-      "language/typechecking/polymorphism.md",
-      "language/typechecking/sort-inference.md",
-      { "Inference" = [
-        "language/typechecking/inference/ranked-backtracking.md",
-        "language/typechecking/inference/unification.md",
+  { Design = [
+    "design/index.md",
+    { Language = [
+      { "Parsing" = [
+        "design/language/parsing/disambiguation.md",
+        "design/language/parsing/performance.md",
+        "design/language/parsing/precedence.md",
+        "design/language/parsing/source_map.md",
       ] },
-      "language/typechecking/typing-info.md",
-    ] },
-    { "Specification" = [
-      "language/specification/index.md",
-    ] },
-    { "Linearisation" = [
-      "language/linearisation/index.md",
-      { "Theory" = [
-        "language/linearisation/theory/processes.md",
-        "language/linearisation/theory/normal-forms.md",
+      { "Type Checking" = [
+        "design/language/typechecking/index.md",
+        "design/language/typechecking/name-resolution.md",
+        "design/language/typechecking/desugaring.md",
+        "design/language/typechecking/signature.md",
+        "design/language/typechecking/system-specification.md",
+        "design/language/typechecking/polymorphism.md",
+        "design/language/typechecking/sort-inference.md",
+        { "Inference" = [
+          "design/language/typechecking/inference/ranked-backtracking.md",
+          "design/language/typechecking/inference/unification.md",
+        ] },
+        "design/language/typechecking/typing-info.md",
       ] },
-      { "Implementation" = [
-        "language/linearisation/implementation/preprocessing.md",
-        "language/linearisation/implementation/normal-forms.md",
-        "language/linearisation/implementation/linear-process.md",
-        "language/linearisation/implementation/options.md",
+      { "Specification" = [
+        "design/language/specification/index.md",
+      ] },
+      { "Linearisation" = [
+        "design/language/linearisation/index.md",
+        { "Theory" = [
+          "design/language/linearisation/theory/processes.md",
+          "design/language/linearisation/theory/normal-forms.md",
+        ] },
+        { "Implementation" = [
+          "design/language/linearisation/implementation/preprocessing.md",
+          "design/language/linearisation/implementation/normal-forms.md",
+          "design/language/linearisation/implementation/linear-process.md",
+          "design/language/linearisation/implementation/options.md",
+        ] },
+      ] },
+      { "Transformations" = [
+        "design/language/transformations/index.md",
+        "design/language/transformations/one-point-rule.md",
+        "design/language/transformations/parameters.md",
+        "design/language/transformations/summands.md",
       ] },
     ] },
-  ] },
-  { Rewriting = [
-    { "Terms" = [
-      "rewriting/terms/aterms.md",
-      "rewriting/terms/protection-sets.md",
+    { Rewriting = [
+      { "Terms" = [
+        "design/rewriting/terms/aterms.md",
+        "design/rewriting/terms/protection-sets.md",
+      ] },
+      { "Rewriters" = [
+        "design/rewriting/rewriters/conditional-rewriting.md",
+        "design/rewriting/rewriters/set-automaton.md",
+        "design/rewriting/rewriters/innermost.md",
+        "design/rewriting/rewriters/jitty.md",
+        "design/rewriting/rewriters/condition-caching.md",
+      ] },
+      { "Data" = [
+        "design/rewriting/data/machine-numbers.md",
+        "design/rewriting/data/enumeration.md",
+        "design/rewriting/data/quantifiers.md",
+        "design/rewriting/data/lowering.md",
+      ] },
+      "design/rewriting/benchmarks.md",
     ] },
-    { "Rewriters" = [
-      "rewriting/rewriters/conditional-rewriting.md",
-      "rewriting/rewriters/set-automaton.md",
-      "rewriting/rewriters/innermost.md",
-      "rewriting/rewriters/jitty.md",
-      "rewriting/rewriters/condition-caching.md",
+    { "Model checking" = [
+      { "PBES" = [
+        "design/model-checking/pbes/pbes.md",
+        "design/model-checking/pbes/counter_examples.md",
+        "design/model-checking/pbes/evidence.md",
+        "design/model-checking/pbes/srf_transformation.md",
+        "design/model-checking/pbes/pres.md",
+      ] },
+      { "Symmetry" = [
+        "design/model-checking/symmetry/symmetry-detection-graph.md",
+        "design/model-checking/symmetry/canonicalize-orbit.md",
+      ] },
+      { "Parity games" = [
+        "design/model-checking/parity-games/parity_games.md",
+        "design/model-checking/parity-games/strategy-improvement.md"
+      ] },
+      { "Exploration" = [
+        "design/model-checking/exploration/explicit-exploration.md",
+      ] },
+      { "Symbolic" = [
+        "design/model-checking/symbolic/decision-diagrams.md",
+        "design/model-checking/symbolic/ldd.md",
+        "design/model-checking/symbolic/ldd-relations.md",
+        "design/model-checking/symbolic/reachability.md",
+        "design/model-checking/symbolic/saturation.md",
+        "design/model-checking/symbolic/symbolic-bisimulation.md",
+        "design/model-checking/symbolic/zielonka.md",
+        "design/model-checking/symbolic/partial-solving.md",
+        "design/model-checking/symbolic/copy-nodes.md",
+        "design/model-checking/symbolic/signature-refinement.md",
+        "design/model-checking/symbolic/stability-refinement.md",
+      ] },
     ] },
-    { "Data" = [
-      "rewriting/data/machine-numbers.md",
-      "rewriting/data/enumeration.md",
-      "rewriting/data/quantifiers.md",
-      "rewriting/data/lowering.md",
-    ] },
-  ] },
-  { "Model checking" = [
-    { "PBES" = [
-      "model-checking/pbes/pbes.md",
-      "model-checking/pbes/counter_examples.md",
-      "model-checking/pbes/srf_transformation.md",
-      "model-checking/pbes/pres.md",
-    ] },
-    { "Symmetry" = [
-      "model-checking/symmetry/symmetry-detection-graph.md",
-      "model-checking/symmetry/canonicalize-orbit.md",
-    ] },
-    { "Parity games" = [
-      "model-checking/parity-games/parity_games.md",
-      "model-checking/parity-games/strategy-improvement.md",
-      "model-checking/parity-games/exponential-constructions.md",
-    ] },
-    { "Exploration" = [
-      "model-checking/exploration/explicit-exploration.md",
-    ] },
-    { "Symbolic" = [
-      "model-checking/symbolic/decision-diagrams.md",
-      "model-checking/symbolic/ldd.md",
-      "model-checking/symbolic/ldd-relations.md",
-      "model-checking/symbolic/reachability.md",
-      "model-checking/symbolic/saturation.md",
-      "model-checking/symbolic/symbolic-bisimulation.md",
-      "model-checking/symbolic/zielonka.md",
-      "model-checking/symbolic/partial-solving.md",
-      "model-checking/symbolic/copy-nodes.md",
-      "model-checking/symbolic/signature-refinement.md",
-      "model-checking/symbolic/stability-refinement.md",
-    ] },
-  ] },
-  { Benchmarks = [
-    "benchmarks/rewriting.md",
-    "benchmarks/parsing.md",
-    "benchmarks/symbolic.md",
   ] },
   { Contributing = [
     "contributing/general.md",
     "contributing/testing.md",
+    "contributing/performance.md",
     "contributing/documentation.md",
-    "contributing/publishing.md",
+  ] },
+  { Maintainer = [
+    "maintainer/publishing.md",
   ] },
   { Links = [
     { "Issue Tracker" = "https://github.com/MERCorg/merc/issues" },
@@ -148,47 +157,62 @@ use_pygments = true
 [project.markdown_extensions.pymdownx.superfences]
 [project.markdown_extensions.latex_math]
 
-# URLs of pages that moved; merc and merc-verified cite the old ones.
+# Pages moved when the site was split into Tools, Design, Contributing and
+# Maintainer, so that links to the old URLs keep working.
 [project.plugins.redirects.redirect_maps]
-"developer/documentation.md" = "contributing/documentation.md"
-"developer/general.md" = "contributing/general.md"
-"developer/parity/exponential-constructions.md" = "model-checking/parity-games/exponential-constructions.md"
-"developer/parity/parity_games.md" = "model-checking/parity-games/parity_games.md"
-"developer/parity/strategy-improvement.md" = "model-checking/parity-games/strategy-improvement.md"
-"developer/parsing/disambiguation.md" = "language/parsing/disambiguation.md"
-"developer/parsing/performance.md" = "language/parsing/performance.md"
-"developer/parsing/precedence.md" = "language/parsing/precedence.md"
-"developer/parsing/source_map.md" = "language/parsing/source_map.md"
-"developer/pbes/counter_examples.md" = "model-checking/pbes/counter_examples.md"
-"developer/pbes/pbes.md" = "model-checking/pbes/pbes.md"
-"developer/pbes/pres.md" = "model-checking/pbes/pres.md"
-"developer/pbes/srf_transformation.md" = "model-checking/pbes/srf_transformation.md"
-"developer/rewriting/aterms.md" = "rewriting/terms/aterms.md"
-"developer/rewriting/condition-caching.md" = "rewriting/rewriters/condition-caching.md"
-"developer/rewriting/conditional-rewriting.md" = "rewriting/rewriters/conditional-rewriting.md"
-"developer/rewriting/enumeration.md" = "rewriting/data/enumeration.md"
-"developer/rewriting/innermost.md" = "rewriting/rewriters/innermost.md"
-"developer/rewriting/jitty.md" = "rewriting/rewriters/jitty.md"
-"developer/rewriting/lowering.md" = "rewriting/data/lowering.md"
-"developer/rewriting/machine-numbers.md" = "rewriting/data/machine-numbers.md"
-"developer/rewriting/protection-sets.md" = "rewriting/terms/protection-sets.md"
-"developer/rewriting/quantifiers.md" = "rewriting/data/quantifiers.md"
-"developer/rewriting/set-automaton.md" = "rewriting/rewriters/set-automaton.md"
-"developer/specification/index.md" = "language/specification/index.md"
-"developer/symbolic/partial-solving.md" = "model-checking/symbolic/partial-solving.md"
-"developer/symbolic/saturation.md" = "model-checking/symbolic/saturation.md"
-"developer/symbolic/zielonka.md" = "model-checking/symbolic/zielonka.md"
-"developer/symmetry/canonicalize-orbit.md" = "model-checking/symmetry/canonicalize-orbit.md"
-"developer/symmetry/symmetry-detection-graph.md" = "model-checking/symmetry/symmetry-detection-graph.md"
-"developer/testing.md" = "contributing/testing.md"
-"developer/typechecking/desugaring.md" = "language/typechecking/desugaring.md"
-"developer/typechecking/index.md" = "language/typechecking/index.md"
-"developer/typechecking/inference/ranked-backtracking.md" = "language/typechecking/inference/ranked-backtracking.md"
-"developer/typechecking/inference/unification.md" = "language/typechecking/inference/unification.md"
-"developer/typechecking/name-resolution.md" = "language/typechecking/name-resolution.md"
-"developer/typechecking/polymorphism.md" = "language/typechecking/polymorphism.md"
-"developer/typechecking/signature.md" = "language/typechecking/signature.md"
-"developer/typechecking/sort-inference.md" = "language/typechecking/sort-inference.md"
-"developer/typechecking/system-specification.md" = "language/typechecking/system-specification.md"
-"developer/typechecking/typing-info.md" = "language/typechecking/typing-info.md"
-"maintainers/publishing.md" = "contributing/publishing.md"
+"language/linearisation/implementation/linear-process.md" = "design/language/linearisation/implementation/linear-process.md"
+"language/linearisation/implementation/normal-forms.md" = "design/language/linearisation/implementation/normal-forms.md"
+"language/linearisation/implementation/options.md" = "design/language/linearisation/implementation/options.md"
+"language/linearisation/implementation/preprocessing.md" = "design/language/linearisation/implementation/preprocessing.md"
+"language/linearisation/index.md" = "design/language/linearisation/index.md"
+"language/linearisation/theory/normal-forms.md" = "design/language/linearisation/theory/normal-forms.md"
+"language/linearisation/theory/processes.md" = "design/language/linearisation/theory/processes.md"
+"language/parsing/disambiguation.md" = "design/language/parsing/disambiguation.md"
+"language/parsing/performance.md" = "design/language/parsing/performance.md"
+"language/parsing/precedence.md" = "design/language/parsing/precedence.md"
+"language/parsing/source_map.md" = "design/language/parsing/source_map.md"
+"language/specification/index.md" = "design/language/specification/index.md"
+"language/typechecking/desugaring.md" = "design/language/typechecking/desugaring.md"
+"language/typechecking/index.md" = "design/language/typechecking/index.md"
+"language/typechecking/inference/ranked-backtracking.md" = "design/language/typechecking/inference/ranked-backtracking.md"
+"language/typechecking/inference/unification.md" = "design/language/typechecking/inference/unification.md"
+"language/typechecking/name-resolution.md" = "design/language/typechecking/name-resolution.md"
+"language/typechecking/polymorphism.md" = "design/language/typechecking/polymorphism.md"
+"language/typechecking/signature.md" = "design/language/typechecking/signature.md"
+"language/typechecking/sort-inference.md" = "design/language/typechecking/sort-inference.md"
+"language/typechecking/system-specification.md" = "design/language/typechecking/system-specification.md"
+"language/typechecking/typing-info.md" = "design/language/typechecking/typing-info.md"
+"model-checking/exploration/explicit-exploration.md" = "design/model-checking/exploration/explicit-exploration.md"
+"model-checking/parity-games/parity_games.md" = "design/model-checking/parity-games/parity_games.md"
+"model-checking/parity-games/strategy-improvement.md" = "design/model-checking/parity-games/strategy-improvement.md"
+"model-checking/pbes/counter_examples.md" = "design/model-checking/pbes/counter_examples.md"
+"model-checking/pbes/evidence.md" = "design/model-checking/pbes/evidence.md"
+"model-checking/pbes/pbes.md" = "design/model-checking/pbes/pbes.md"
+"model-checking/pbes/pres.md" = "design/model-checking/pbes/pres.md"
+"model-checking/pbes/srf_transformation.md" = "design/model-checking/pbes/srf_transformation.md"
+"model-checking/symbolic/copy-nodes.md" = "design/model-checking/symbolic/copy-nodes.md"
+"model-checking/symbolic/decision-diagrams.md" = "design/model-checking/symbolic/decision-diagrams.md"
+"model-checking/symbolic/ldd-relations.md" = "design/model-checking/symbolic/ldd-relations.md"
+"model-checking/symbolic/ldd.md" = "design/model-checking/symbolic/ldd.md"
+"model-checking/symbolic/partial-solving.md" = "design/model-checking/symbolic/partial-solving.md"
+"model-checking/symbolic/reachability.md" = "design/model-checking/symbolic/reachability.md"
+"model-checking/symbolic/saturation.md" = "design/model-checking/symbolic/saturation.md"
+"model-checking/symbolic/signature-refinement.md" = "design/model-checking/symbolic/signature-refinement.md"
+"model-checking/symbolic/stability-refinement.md" = "design/model-checking/symbolic/stability-refinement.md"
+"model-checking/symbolic/symbolic-bisimulation.md" = "design/model-checking/symbolic/symbolic-bisimulation.md"
+"model-checking/symbolic/zielonka.md" = "design/model-checking/symbolic/zielonka.md"
+"model-checking/symmetry/canonicalize-orbit.md" = "design/model-checking/symmetry/canonicalize-orbit.md"
+"model-checking/symmetry/symmetry-detection-graph.md" = "design/model-checking/symmetry/symmetry-detection-graph.md"
+"rewriting/benchmarks.md" = "design/rewriting/benchmarks.md"
+"rewriting/data/enumeration.md" = "design/rewriting/data/enumeration.md"
+"rewriting/data/lowering.md" = "design/rewriting/data/lowering.md"
+"rewriting/data/machine-numbers.md" = "design/rewriting/data/machine-numbers.md"
+"rewriting/data/quantifiers.md" = "design/rewriting/data/quantifiers.md"
+"rewriting/rewriters/condition-caching.md" = "design/rewriting/rewriters/condition-caching.md"
+"rewriting/rewriters/conditional-rewriting.md" = "design/rewriting/rewriters/conditional-rewriting.md"
+"rewriting/rewriters/innermost.md" = "design/rewriting/rewriters/innermost.md"
+"rewriting/rewriters/jitty.md" = "design/rewriting/rewriters/jitty.md"
+"rewriting/rewriters/set-automaton.md" = "design/rewriting/rewriters/set-automaton.md"
+"rewriting/terms/aterms.md" = "design/rewriting/terms/aterms.md"
+"rewriting/terms/protection-sets.md" = "design/rewriting/terms/protection-sets.md"
+"contributing/publishing.md" = "maintainer/publishing.md"

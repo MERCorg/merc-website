@@ -5,31 +5,22 @@ description: Validate the merc-website docs the same way CI does before pushing 
 
 # check
 
-Reproduces what `.github/workflows/doc.yml` does on push/PR, locally, plus
-one check CI doesn't do (orphaned pages missing from the nav). Run this
-before telling the user docs changes are ready.
-
-Assumes the environment is already set up (submodules, LaTeX tools,
-`.venv` with `requirements.txt` installed). If the build fails on missing
-modules, plugins or LaTeX binaries, run the setup steps of the
-`preview` skill first.
+Runs the checks of `.github/workflows/doc.yml` locally, plus one CI lacks.
+Run it before saying a docs change is done. If the environment is missing
+(modules, plugins, `latex`, `dvisvgm`), run the `preview` skill's setup first.
 
 ## Steps
 
-1. **Strict build** — catches broken internal references, bad markdown
-   extension syntax, and anything Zensical treats as a warning-as-error:
+1. **Strict build.** Fix every error before continuing.
 
    ```bash
-   if [ -d .venv ]; then source .venv/bin/activate; fi
+   source .venv/bin/activate 2>/dev/null || source .venv/Scripts/activate
    zensical build --strict
    ```
 
-   Fix any reported errors before continuing. The strict build does not
-   check external links; step 3 does.
-
-2. **Orphaned pages** — every file under `docs/` should be reachable from
-   the `nav` array in `zensical.toml`. `zensical build --strict` does not
-   flag a page that exists but isn't linked from `nav`, so check separately:
+2. **Orphaned pages.** The strict build does not flag a page missing from
+   `nav`. This prints every page under `docs/` that `nav` in `zensical.toml`
+   does not list:
 
    ```bash
    comm -23 \
@@ -37,16 +28,14 @@ modules, plugins or LaTeX binaries, run the setup steps of the
      <(sed -n '/^nav = \[/,/^\]/p' zensical.toml | grep -oE '"[A-Za-z0-9/_.-]+\.md"' | tr -d '"' | sort -u)
    ```
 
-   Any path this prints exists in `docs/` but has no nav entry in
-   `zensical.toml` — either add it to `nav` (see the `style` skill)
-   or confirm with the user it's intentionally unlisted (e.g. a page only
-   reached via direct link).
+   Add each to `nav`, or confirm with the user that it is meant to be unlisted.
 
-3. **Link check** — if `lychee` is installed, run it with the arguments of
-   the link-check step in `.github/workflows/doc.yml`. If it is not, skip
-   this step and say so; do not install it without asking.
+3. **Links.** The strict build does not check external links or anchors.
+   Run `lychee` with the `args` of the link-check step in
+   `.github/workflows/doc.yml`. If `lychee` is not installed, skip this step
+   and say so; do not install it without asking.
 
 ## Reporting
 
-Summarize pass/fail per step. Don't just say "docs look good" — state
-explicitly which of the three checks ran and which (if any) were skipped.
+Report pass, fail or skipped for each of the three steps, never only "docs
+look good".

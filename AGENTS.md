@@ -35,7 +35,10 @@ report, not a reason to ignore the rule.
 
 ```bash
 git submodule update --init                  # plugins are submodules
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv                        # `python` on Windows
+source .venv/bin/activate                    # Linux, macOS
+source .venv/Scripts/activate                # Windows, Git Bash
+.venv\Scripts\Activate.ps1                   # Windows, PowerShell
 pip install -r requirements.txt              # needs latex and dvisvgm on PATH
 zensical serve                               # live preview at http://127.0.0.1:8000
 zensical build --strict                      # what CI builds
