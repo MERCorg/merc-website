@@ -6,7 +6,7 @@ fields and direction, and the rules by which the MBT tool processes
 observations and answers them. It is the reference for implementing a new
 adapter or a new tool side, and describes protocol version `0.2` (draft). It
 assumes the roles, the session lifecycle and the testing loop of
-[Model-based testing protocol](mbt-protocol.md).
+[Model-based testing protocol](protocol.md).
 
 ## Transport
 

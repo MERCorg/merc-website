@@ -109,10 +109,10 @@ $$
 where $P(\vs', \vb)$ is $P$ with $\vs$ renamed to $\vs'$, so that
 $\sig_P(s) = \{(a, \beta) \mid \sigma_P(s, a, \beta)\}$. Formalised in Lean
 as
-[`StrongSignature`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Signatures/Signature.lean).
+[`StrongSignature`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Signatures/Signature.lean).
 A partition is *stable* if states with the same block number have the same
 signature, formalised as
-[`IsStable`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Signatures/Signature.lean).
+[`IsStable`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Signatures/Signature.lean).
 
 <a id="def-refinement"></a>**Definition 4 (refinement).** For a partition
 function $P$ and a BDD $\sigma(\vs, \vec y)$, a partition function $P'$ is a
@@ -164,9 +164,9 @@ $|P_{i+1}| = |P_i|$ and returns $P_{i+1}$.
 bisimulations).** If $P$ is stable, then $\pi_P(s) = \pi_P(t)$ implies
 $s \leftrightarrow t$. Conversely, bisimilar states are related by the
 signature fixed point. Proved in Lean as
-[`IsStable.bisimilarity`](https://github.com/MERCorg/merc-verified/blob/main/Challenges/Signatures.lean)
+[`IsStable.bisimilarity`](https://github.com/MERCorg/merc-verified/blob/main/lean/Challenges/Signatures.lean)
 and
-[`strongFixPoint`](https://github.com/MERCorg/merc-verified/blob/main/Challenges/Signatures.lean),
+[`strongFixPoint`](https://github.com/MERCorg/merc-verified/blob/main/lean/Challenges/Signatures.lean),
 for explicit partitions given as functions from states to blocks.
 
 <a id="thm-sigref-correct"></a>**Theorem 2 (termination and result).** The

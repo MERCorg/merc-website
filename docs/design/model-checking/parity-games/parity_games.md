@@ -99,7 +99,7 @@ $V_i \cap (\mathrm{Attr}_i(U) \setminus U)$ reaches $U$.
 (Definition 7) with positional strategies; Zielonka's algorithm computes one.
 
 Both theorems are proved in Lean, without `sorry`, in the
-[`MercLib/ParityGame`](https://github.com/MERCorg/merc-verified/tree/main/MercLib/Theory/ParityGame) library of merc-verified. They are the same results as
+[`MercLib/ParityGame`](https://github.com/MERCorg/merc-verified/tree/main/lean/MercLib/Theory/ParityGame) library of merc-verified. They are the same results as
 [Zielonka's algorithm, Theorems 1 and 2](../symbolic/zielonka.md#thm-attractor), which apply
 them to the symbolic implementation of Zielonka's algorithm.
 

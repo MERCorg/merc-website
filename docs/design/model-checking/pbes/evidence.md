@@ -23,7 +23,7 @@ encoding and yields a winning strategy. The second phase explores the PBES
 with the winner's evidence variables, restricted to the dependencies that
 strategy relies on, and reads the evidence off a proof graph of its solution.
 The method is implemented in the
-[`merc_evidence`](https://mercorg.github.io/merc/merc_evidence/index.html)
+`merc_evidence`
 crate, the counterpart of mCRL2's `pbessolve --file`. It assumes
 [PBESs, Definitions 1 to 3](pbes.md#def-pbes), the
 [counter-example encoding, Definition 1](counter_examples.md#def-counter-example-encoding),
@@ -50,8 +50,8 @@ Definitions 7 and 8), except that [SKLW25] keep the equations of the replaced
 variables, which no right-hand side refers to any more. Because these equations
 are constant, $\core(\PBES)$, $\PBES_+$ and $\PBES_-$ have the same solution
 as $\PBES$ ([SKLW25], Lemmas 1 and 2), proved in Lean as
-[`CorePreserves`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Pbes/Evidence.lean) and
-[`TruePreserves`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Pbes/Evidence.lean) for the instantiations other than the counter-example
+[`CorePreserves`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Pbes/Evidence.lean) and
+[`TruePreserves`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Pbes/Evidence.lean) for the instantiations other than the counter-example
 instantiations. The core lacks the dependencies that
 only record evidence, so it has fewer vertices. $\PBES_+$ is what a witness is
 read from, and $\PBES_-$ a counter-example.
@@ -194,7 +194,7 @@ adds, so that a transition of the evidence LTS carries the arguments of its
 action.
 
 The Lean definition
-[`solveWithEvidence`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Pbes/Evidence.lean)
+[`solveWithEvidence`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/Pbes/Evidence.lean)
 is this algorithm over an abstract solver that returns a proof graph or a
 refutation graph of the instantiation (see Theorem 1).
 
@@ -208,15 +208,15 @@ solution of $\PBES$. Proved on paper for the combined PBES of Definition 4
 ([SKLW25], Proposition 1 and Theorem 2). Proved in Lean for the instantiated
 PBES with an abstract solver in place of $\G$ and the proof graph induced by a
 strategy, whose connection to proof graphs is not formalised:
-[`SolveWithEvidenceSucceeds`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Pbes/Evidence.lean)
+[`SolveWithEvidenceSucceeds`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/Pbes/Evidence.lean)
 states that the two phases agree, and
-[`SolveWithEvidenceCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Pbes/Evidence.lean)
+[`SolveWithEvidenceCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/Pbes/Evidence.lean)
 that the returned graph is a proof graph of $\PBES$ if the initial
 instantiation holds and a refutation graph otherwise. They rest on merc's form
 of Proposition 1 and Theorem 2 of [SKLW25],
-[`GuidedExtends`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Pbes/Evidence.lean) and
-[`GuidedSound`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Pbes/Evidence.lean), and on
-[`Consistent`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Pbes/Evidence.lean): no instantiation is in
+[`GuidedExtends`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Pbes/Evidence.lean) and
+[`GuidedSound`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Pbes/Evidence.lean), and on
+[`Consistent`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Pbes/Evidence.lean): no instantiation is in
 both a proof graph and a refutation graph. merc checks the first part at
 runtime.
 
@@ -234,8 +234,8 @@ that is not a proof graph of $\PBES$. Every proof graph of
 $\mathit{combine}(\mathit{true}(\PBES), G)$ whose vertices other than
 counter-example instantiations are vertices of $G$ is a proof graph of $\PBES$.
 Proved in Lean as
-[`CombineUnsound`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Pbes/Evidence.lean) and
-[`CombineSound`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Pbes/Evidence.lean).
+[`CombineUnsound`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Pbes/Evidence.lean) and
+[`CombineSound`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Pbes/Evidence.lean).
 
 For $\mu X = X$, the empty graph is a proof graph of the core, and the graph
 with the single vertex $X$ and no edges is a proof graph of
@@ -246,7 +246,7 @@ computes from the initial vertex, so the method of [SKLW25] is not affected.
 With merc's guided right-hand side, the losing constant replaces the
 dependencies outside $G$, and Theorem 2 of [SKLW25] holds for every graph $G$.
 Proposition 1 of [SKLW25] is proved in Lean as
-[`CombineExtends`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Pbes/Evidence.lean), with an
+[`CombineExtends`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Pbes/Evidence.lean), with an
 extension that keeps only the edges of $G$ between instantiations other than
 counter-example instantiations: an edge of $G$ that leaves a $\Zpos$ vertex,
 together with the edges to every $\Zpos$ that the extension of [SKLW25] adds,
@@ -257,9 +257,9 @@ can close a cycle that violates the parity condition.
 | definition | realised by |
 |---|---|
 | Definition 1 | `remove_counter_example_info` in `merc_pbes`, with the kind to keep or none for the core |
-| Definition 2 | [`PbesExplorer`](https://mercorg.github.io/merc/merc_evidence/struct.PbesExplorer.html), driven by the state-space exploration of `merc_explore` |
-| Definitions 3 and 4 | [`EvidenceGuide`](https://mercorg.github.io/merc/merc_evidence/struct.EvidenceGuide.html), the solved core |
-| the algorithm | [`solve_with_evidence`](https://mercorg.github.io/merc/merc_evidence/fn.solve_with_evidence.html), with Zielonka's algorithm of `merc_vpg` |
+| Definition 2 | `PbesExplorer`, driven by the state-space exploration of `merc_explore` |
+| Definitions 3 and 4 | `EvidenceGuide`, the solved core |
+| the algorithm | `solve_with_evidence`, with Zielonka's algorithm of `merc_vpg` |
 
 `solve_with_evidence` takes the explorer as a function argument, so the
 algorithm does not depend on how the game is explored. The explorer encodes

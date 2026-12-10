@@ -140,7 +140,7 @@ Section 6).
 ```
 
 The executable form in Lean is
-[`findMatches`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Rewriting/SetAutomaton.lean),
+[`findMatches`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/Rewriting/SetAutomaton.lean),
 which takes a non-empty batch of configurations out of $W$ in each iteration,
 for any choice of batch, and also records the positions it inspects.
 
@@ -240,7 +240,7 @@ discovered so far:
 ```
 
 The executable form in Lean is
-[`construct`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Rewriting/SetAutomaton.lean),
+[`construct`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/Rewriting/SetAutomaton.lean),
 which takes the labelling $L$ as a parameter and expands all states found in
 the previous round at once; neither changes the tables.
 
@@ -250,10 +250,10 @@ the previous round at once; neither changes the tables.
 label is defined, and there are finitely many reachable states; hence
 Construct terminates ([EG21], Corollaries 1 and 2). Finiteness is proved in
 Lean as
-[`FinitelyManyStates`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/SetAutomaton.lean),
+[`FinitelyManyStates`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/SetAutomaton.lean),
 and termination of `construct`, with exactly the tables of Definition 8 on the
 reachable states, as
-[`ConstructCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Rewriting/SetAutomaton.lean).
+[`ConstructCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/Rewriting/SetAutomaton.lean).
 
 <a id="thm-one-inspection-per-symbol"></a>**Theorem 2 (one inspection per symbol).** For every closed term $t$, the
 configurations reached by evaluating $M$ on $t$ form a finite tree, and
@@ -261,18 +261,18 @@ $(s, p) \mapsto p.L(s)$ is a bijection from them to $\Dom(t)$ ([EG21],
 Corollaries 3 and 4). Every position of $t$ is inspected exactly once, also
 when the configurations are explored in parallel. The bijection is proved in
 Lean as
-[`InspectsOnce`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/SetAutomaton.lean);
+[`InspectsOnce`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/SetAutomaton.lean);
 for `findMatches`,
-[`FindMatchesCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Rewriting/SetAutomaton.lean)
+[`FindMatchesCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/Rewriting/SetAutomaton.lean)
 states that it inspects every position of $\Dom(t)$ exactly once, for every
 choice of batches.
 
 <a id="thm-correctness"></a>**Theorem 3 (correctness).** For every closed term $t$,
 $\eval_M(s_0, \varepsilon, t) = \{\ell@p \in \Lpat \times \Dom(t) \mid \ell \text{ matches } t \text{ at } p\}$
 ([EG21], Theorem 1). Proved in Lean as
-[`Correct`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/SetAutomaton.lean),
+[`Correct`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/SetAutomaton.lean),
 and for the matches returned by `findMatches` in
-[`FindMatchesCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/Rewriting/SetAutomaton.lean).
+[`FindMatchesCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/Rewriting/SetAutomaton.lean).
 
 [EG21] gives proof sketches of Theorems 1 to 3, with the details in the
 technical report it cites. The Lean statements hold for every *admissible*
@@ -353,9 +353,9 @@ relates only goals that depend or have comparable announcement positions:
 such a class is a union of dependency classes, so distinct destinations still
 have disjoint obligation positions, and its least announcement position is
 $\gcp(K)$, so $\lift(K)$ has a root goal. This is proved in Lean as
-[`PartitionTheorems`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/SetAutomatonPartition.lean),
+[`PartitionTheorems`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/SetAutomatonPartition.lean),
 and Definition 9 is such a relation by
-[`MercPartitionAdmissible`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/SetAutomatonPartition.lean).
+[`MercPartitionAdmissible`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/SetAutomatonPartition.lean).
 merc's label is admissible, so the Lean statements cover it. In Lean, a
 fresh goal is related to the goals with an obligation at its own position
 only. Destinations compares it with obligation positions comparable to $q$; the

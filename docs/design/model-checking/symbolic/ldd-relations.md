@@ -51,7 +51,7 @@ $$
 ```
 
 Formalised in Lean as
-[`select`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/Relational.lean).
+[`select`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Relational.lean).
 
 <a id="def-access"></a>**Definition 2 (access description).** An *access
 description* is a sequence $m \in \{\Skip, \Read, \Write, \RW\}^*$, saying
@@ -60,9 +60,9 @@ and writes it. Its *width* $|m|_w$ counts $\Read$ and $\Write$ once and $\RW$
 twice. A *relation vector* for $m$ is a vector of length $|m|_w$ that lists,
 position by position, the value read and then the value written. Formalised
 in Lean as
-[`Access`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/Relational.lean)
+[`Access`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Relational.lean)
 and
-[`relWidth`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/Relational.lean).
+[`relWidth`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Relational.lean).
 
 <a id="def-application"></a>**Definition 3 (application).** A relation vector
 $t$ for $m$ takes $x$ to $y$, written $x \xrightarrow{t}_m y$, if $x$ and $y$
@@ -71,7 +71,7 @@ every written position of $y$ holds the value written by $t$, and every other
 position of $y$, including those beyond the length of $m$, equals that of
 $x$. For a set $R$ of relation vectors, $\mathrm{post}_m(X, R) = \{y \mid x
 \in X, t \in R, x \xrightarrow{t}_m y\}$. Formalised in Lean as
-[`Apply`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/Relational.lean),
+[`Apply`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Relational.lean),
 by recursion on $m$.
 
 **Example 1.** A summand that reads parameters 0 and 3 and writes parameters 1
@@ -106,7 +106,7 @@ $m$; the spine itself stays at the same position.
 well-formed of height $n$ and $m$ has at most $n$ entries, then
 $\textsc{Project}(m, X)$ is well-formed of height equal to the number of ones
 in $m$, and represents $\{\sel_m(x) \mid x \in \den{X}\}$. Proved in Lean as
-[`ProjectCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/Relational.lean).
+[`ProjectCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Relational.lean).
 
 The relational successors treat a position by its access. A read keeps the
 values that both spines carry, as in an intersection. A write replaces the
@@ -141,7 +141,7 @@ are found by merging the two sorted spines.
 well-formed of height $n$, $m$ has at most $n$ entries, and $R$ is well-formed
 of height $|m|_w$, then $\textsc{Succ}(m, X, R)$ is well-formed of height $n$
 and represents $\mathrm{post}_m(\den{X}, \den{R})$. Proved in Lean as
-[`SuccessorsCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/Relational.lean).
+[`SuccessorsCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Relational.lean).
 
 The relational predecessors, which oxidd also provides, are not covered by
 this page and not formalised.

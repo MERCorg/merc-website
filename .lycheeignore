@@ -1,3 +1,6 @@
 # The ACM Digital Library rejects non-browser clients with 403 Forbidden.
 ^https://doi\.org/10\.1145/
 ^https://dl\.acm\.org/
+# The MIT Press and OxiDD sites reject non-browser clients with 403 Forbidden.
+^https://doi\.org/10\.7551/
+^https://oxidd\.net

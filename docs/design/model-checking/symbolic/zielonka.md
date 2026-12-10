@@ -44,11 +44,11 @@ $V \setminus \Attr_\alpha(\G, U)$ is again a (total) subgame, no vertex of
 $\alpha$ in the complement has an edge into the attractor, and $\alpha$ has a
 positional strategy that forces every play from the attractor into $U$.
 This is proved in Lean as
-[`Game.AttractorCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/ParityGame/Attractor.lean),
+[`Game.AttractorCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/ParityGame/Attractor.lean),
 for the stage-wise attractor `Game.attr`. The least fixed point is computed by
 iterating $Z \gets Z \cup \mathrm{cpre}_\alpha(\G, Z)$ from $U$ until nothing
 changes, and
-[`Game.AttrSymCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/ParityGame/ZielonkaSymbolic.lean)
+[`Game.AttrSymCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/ParityGame/ZielonkaSymbolic.lean)
 proves that this iteration yields `Game.attr`.
 
 **Totality.** Definition 1, Theorems 1 and 2 and their Lean statements assume a
@@ -111,9 +111,9 @@ game, the winning regions that Zielonka's algorithm returns partition the
 vertices, and each player's positional strategy wins from every vertex of that
 player's region. In particular, parity games are positionally determined.
 This is proved in Lean as
-[`Game.ZielonkaCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/ParityGame/Zielonka.lean),
+[`Game.ZielonkaCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/ParityGame/Zielonka.lean),
 for the algorithm with strategies, and as
-[`Game.ZielonkaSymCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/ParityGame/ZielonkaSymbolic.lean)
+[`Game.ZielonkaSymCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/ParityGame/ZielonkaSymbolic.lean)
 for the algorithm above, executable on finite vertex sets, which returns the
 same regions. Sets of vertices are modelled as finite sets; the LDDs of
 `merc_vpg` are not verified against them.

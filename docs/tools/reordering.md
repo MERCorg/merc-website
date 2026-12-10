@@ -16,7 +16,8 @@ After acquiring these prerequisites, the variable ordering can be computed using
 the following command:
 
 ```bash
-merc-pbes solve --reorder mince <file.pbes> --kahypar-path <path-to-kahypar> --kahypar-ini-path <path-to-kahypar-ini>
+merc-pbes solve-symbolic --reorder mince <file.pbes> --kahypar-path <path-to-kahypar> \ 
+    --kahypar-ini-path <path-to-kahypar-ini>
 ```
 
 The `path-to-kahypar` will be `<repo>/build/kahypar/applications/` when built

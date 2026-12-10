@@ -51,12 +51,12 @@ confluent.
 term has exactly one normal form.
 
 Theorems 1 to 3 are proved in Lean, without `sorry`, in the
-[`MercLib/Theory/Rewriting`](https://github.com/MERCorg/merc-verified/tree/main/MercLib/Theory/Rewriting)
+[`MercLib/Theory/Rewriting`](https://github.com/MERCorg/merc-verified/tree/main/lean/MercLib/Theory/Rewriting)
 library of merc-verified. Its definitions are stated in human-vetted files, and
 the theorems are in the generated proof files:
 
 | theorem | Lean |
 |---|---|
-| Theorem 1 | [`terminating_of_measure` and `terminating_of_interpretation`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Proofs/Termination_Proofs.lean), for [`Terminating`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Rewrite.lean) and [`Decreasing`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Termination.lean) |
-| Theorem 2 | [`confluent_of_locallyConfluent`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Proofs/Confluence_Proofs.lean), for [`LocallyConfluent` and `Confluent`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Confluence.lean) |
-| Theorem 3 | [`existsUnique_normalForm`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/Rewriting/Proofs/Confluence_Proofs.lean) |
+| Theorem 1 | [`terminating_of_measure` and `terminating_of_interpretation`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/Proofs/Termination_Proofs.lean), for [`Terminating`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/Rewrite.lean) and [`Decreasing`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/Termination.lean) |
+| Theorem 2 | [`confluent_of_locallyConfluent`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/Proofs/Confluence_Proofs.lean), for [`LocallyConfluent` and `Confluent`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/Confluence.lean) |
+| Theorem 3 | [`existsUnique_normalForm`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/Rewriting/Proofs/Confluence_Proofs.lean) |

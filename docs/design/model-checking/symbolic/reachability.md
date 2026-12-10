@@ -41,7 +41,7 @@ $E$, a position $p$ and a set $X$ of vectors that start at $p$, $\Sat_p(X)$ is
 the smallest superset of $X$ that is closed under $\post_e$ for every
 $e \in E$ with $\Top(e) \ge p$. The reachable states of $X$ are $\Sat_0(X)$.
 Formalised in Lean as
-[`Sat`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/Reachability.lean).
+[`Sat`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Reachability.lean).
 
 $\Sat_p$ is the set of [Saturation, Definition 2](saturation.md#def-saturated-set).
 An event with $\Top(e) > p$ copies the value at position $p$, so it acts on the
@@ -109,7 +109,7 @@ chaining (for $p = 0$), recursive saturation, the node-wise saturation of
 [Saturation](saturation.md) and REACH return a well-formed LDD of height
 $n - p$ that represents $\Sat_p(\den{X})$. Proved in Lean as
 [`BfsCorrect`, `ChainingCorrect`, `SaturateCorrect`, `SaturateNodewiseCorrect`
-and `ReachCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/Reachability.lean).
+and `ReachCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Reachability.lean).
 
 *Proof idea.* Each algorithm keeps a set $S$ with $X \subseteq S \subseteq
 \Sat_p(X)$, since a round only adds successors. When a round changes nothing,
@@ -128,7 +128,7 @@ the set and removes one value from its frontier. So every loop ends, after at mo
 $|\Sat_p(\den{X})|$ rounds that grow the set. The recursion of saturation and
 REACH ends at position $n$. Proved in Lean as
 [`BfsTerminates`, `ChainingTerminates`, `SaturateTerminates`,
-`SaturateNodewiseTerminates` and `ReachTerminates`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/Reachability.lean).
+`SaturateNodewiseTerminates` and `ReachTerminates`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Reachability.lean).
 
 The finiteness hypothesis is necessary: with an infinite reachable set, every
 round adds states and none of the algorithms terminates.

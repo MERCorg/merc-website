@@ -23,6 +23,11 @@ merc.
   equation systems and their solution with evidence, parity games, and
   symmetry reduction.
 
+[Model-based testing](mbt/protocol.md) stands apart from these areas: it
+describes the protocol between the model-based testing tool `merc-mbt` and
+an adapter for the system under test, and the
+[messages](mbt/messages.md) of that protocol.
+
 The crates of the merc repository are grouped in the same way:
 
 | Directory | Crates |

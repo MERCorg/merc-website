@@ -12,10 +12,10 @@ same MBT tool and the same conformance checking logic.
 
 This page describes the protocol's roles, lifecycle and testing semantics
 at a conceptual level. It is implemented by
-[`merc-mbt`](https://github.com/mlaveaux/merc-mbt), in Rust, and by an
+[`merc-mbt`](https://github.com/MERCorg/merc-mbt), in Rust, and by an
 experimental `mcrl2mbt` tool in the mCRL2 toolset. The messages, their
 fields and the exact processing rules are specified in
-[Model-based testing messages](mbt-messages.md), the reference for
+[Model-based testing messages](messages.md), the reference for
 implementing a new adapter or a new tool side.
 
 ## Roles

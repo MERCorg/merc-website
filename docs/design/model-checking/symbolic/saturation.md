@@ -144,7 +144,7 @@ Only the values whose continuation changed are fired again, which is the paper's
 *pipelining*. The set only grows and is bounded by the reachable states, so the loop
 terminates. Proved in Lean, together with termination when the reachable set is
 finite, as
-[`SaturateNodewiseCorrect` and `SaturateNodewiseTerminates`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/Reachability.lean).
+[`SaturateNodewiseCorrect` and `SaturateNodewiseTerminates`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Reachability.lean).
 The Lean model keeps the node in progress as an LDD and adds a fired pair
 $(j, f)$ by the union with the node $j \mapsto f$, which is the update of $A(j)$
 above; `FireTop` is modelled by the relational successors of the event below

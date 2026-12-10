@@ -11,8 +11,6 @@ nav = [
   { Tools = [
     "tools/index.md",
     "tools/reordering.md",
-    "tools/mbt-protocol.md",
-    "tools/mbt-messages.md",
   ] },
   { Design = [
     "design/index.md",
@@ -112,6 +110,10 @@ nav = [
         "design/model-checking/symbolic/signature-refinement.md",
         "design/model-checking/symbolic/stability-refinement.md",
       ] },
+    ] },
+    { "Model-based testing" = [
+      "design/mbt/protocol.md",
+      "design/mbt/messages.md",
     ] },
   ] },
   { Contributing = [

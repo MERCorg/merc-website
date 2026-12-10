@@ -43,7 +43,7 @@ The terminals $\Zero$ and $\One$ are named `Empty` and `True` in oxidd. In the
 inner node $\nd{v}{d}{r}$, $v$ is the *value*, $d$ the *down child* and $r$ the
 *right child*. The *spine* of $X$ is the sequence of pairs $(v, d)$ met by
 following right children from $X$ until a terminal. Formalised in Lean as
-[`Ldd`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/LDD/Ldd.lean),
+[`Ldd`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/LDD/Ldd.lean),
 as a tree; the sharing of subdiagrams in the implementation does not change
 the represented set.
 
@@ -59,7 +59,7 @@ $$
 ```
 
 Formalised in Lean as
-[`Ldd.denote`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/LDD/Ldd.lean).
+[`Ldd.denote`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/LDD/Ldd.lean).
 
 <a id="def-well-formed"></a>**Definition 3 (well-formed).** An LDD $X$ is
 *well-formed of height* $n$ if $X = \Zero$, or $X = \One$ and $n = 0$, or $X =
@@ -72,7 +72,7 @@ Formalised in Lean as
 So the values on every spine strictly increase, no node has an empty down
 child, no right child is $\One$ (since $\One$ has height $0$ only), and every
 vector in $\den{X}$ has length $n$. Formalised in Lean as
-[`Ldd.WellFormed`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/LDD/Ldd.lean).
+[`Ldd.WellFormed`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/LDD/Ldd.lean).
 
 Every position of a vector has its own node on every path, so the LDDs are
 *quasi-reduced*: a value that is absent from a spine is not in the set, and
@@ -97,12 +97,12 @@ the tail $\{1\}$.
 <a id="thm-canonicity"></a>**Theorem 1 (canonicity).** If $X$ and $Y$ are
 well-formed of the same height and $\den{X} = \den{Y}$, then $X = Y$. Proved in
 Lean as
-[`Canonical`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/LDD/Ldd.lean).
+[`Canonical`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/LDD/Ldd.lean).
 
 <a id="thm-completeness"></a>**Theorem 2 (completeness).** Every finite set of
 vectors of length $n$ is represented by a well-formed LDD of height $n$.
 Proved in Lean as
-[`Complete`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Theory/LDD/Ldd.lean).
+[`Complete`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Theory/LDD/Ldd.lean).
 
 Together, the well-formed LDDs of height $n$ are in bijection with the finite
 sets of vectors of length $n$.
@@ -170,10 +170,10 @@ are well-formed of height $n$, then $\textsc{Union}(X, Y)$,
 $\textsc{Intersect}(X, Y)$ and $\textsc{Minus}(X, Y)$ are well-formed of
 height $n$ and represent $\den{X} \cup \den{Y}$, $\den{X} \cap \den{Y}$ and
 $\den{X} \setminus \den{Y}$. Proved in Lean as
-[`UnionCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/SetOperations.lean),
-[`InterCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/SetOperations.lean)
+[`UnionCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/SetOperations.lean),
+[`InterCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/SetOperations.lean)
 and
-[`DiffCorrect`](https://github.com/MERCorg/merc-verified/blob/main/MercLib/Algorithms/LDD/SetOperations.lean),
+[`DiffCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/SetOperations.lean),
 for the algorithms without the operation cache and without the shortcut for
 equal operands described below.
 
