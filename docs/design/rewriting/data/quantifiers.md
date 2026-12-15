@@ -240,17 +240,17 @@ Three things make this sound.
   have named the inner bound variable `v3`. Renaming (Theorem 2) applies to
   the enumerator's substitutions exactly as to any other, so the inner binder
   is renamed apart instead of capturing it.
-- **One frame per running search.** The rewriter keeps a stack of
+- **One frame per running search.** The context of the rewriter keeps a stack of
   [`EnumeratorFrame`](https://mercorg.github.io/merc/merc_enumerate/struct.EnumeratorFrame.html)s
   and takes a frame off it for as long as its search runs, so a search that
   starts inside a rewrite call of another one never touches the outer queue
   or bindings.
-- **One fresh-variable generator, never reset in between.** The inner body
-  contains the outer search's fresh variables free. Since both searches draw
-  from the same
-  [`FreshVariableGenerator`](https://mercorg.github.io/merc/merc_enumerate/struct.FreshVariableGenerator.html),
-  the inner search never generates one of them again, which would merge two
-  distinct unknowns.
+- **One prefix of fresh names per frame.** The inner body contains the outer
+  search's fresh variables free. Every frame names its fresh variables with a
+  prefix that no other frame has, so the inner search never generates one of
+  them, which would merge two distinct unknowns. A search reports only
+  branches in which all its fresh variables are bound, so they never occur in
+  its result, and the next search on the same frame may generate them again.
 
 ## Binders in right-hand sides
 

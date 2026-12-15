@@ -5,7 +5,7 @@ infix operators, defines the grouping merc's parser produces (Definition 1,
 Theorem 1), and relates the case where the two differ to the literature on
 operator-precedence conflicts.
 
-merc and mCRL2 implement the same documented `DataExpr` precedence table.
+merc and mCRL2 order the `DataExpr` operators in the same way.
 In particular, quantifiers and lambdas have low precedence, while operators
 such as negation, unary minus, and cardinality have high precedence. They
 usually therefore assign the same grouping to ordinary expressions.
@@ -45,9 +45,16 @@ type check — depending on which tool reads it.
 ### merc's Pratt parser
 
 merc's parser uses pest's `PrattParser`, a standard operator-precedence-climbing
-algorithm. The precedence *levels* of the data operators are those of the mCRL2
-grammar: among others, the quantifiers and `lambda` have level 1, `&&` has
-level 4, and `!` and unary minus have level 12.
+algorithm. The precedence *levels* of the binary data operators are those of
+the mCRL2 grammar: among others, the quantifiers and `lambda` have level 1, `&&` has
+level 4, and `*` and `.` have level 12. The prefix operators `!`, unary minus
+and `#` have level 13, and application and function update level 14. mCRL2's
+`DataExpr` gives the prefix operators level 12 and resolves the tie with `*`
+and `.` in favour of the prefix operator, so `-a * b` is `(-a) * b`. pest's
+Pratt parser resolves such a tie the other way, so merc puts the prefix
+operators one level higher, as mCRL2's `DataExprUnit` does. No operator table
+in merc has a prefix and an infix operator at the same level, which is what
+Definition 1 needs.
 
 <a id="def-operand-of-a-prefix-operator"></a>**Definition 1 (operand of a prefix operator).** In precedence climbing, the
 operand of a prefix operator of level $\ell$ is the longest expression that
@@ -66,10 +73,10 @@ $\ell_2$, consumes every following infix operator of a higher level before it
 returns, and the outer call, bounded by $\ell_1$, only receives the result. This
 is a property of precedence climbing in general, not of merc.
 
-For `!exists d: D . X && Y` the outer operator is `!` (12), the inner `exists`
+For `!exists d: D . X && Y` the outer operator is `!` (13), the inner `exists`
 (1), and `&&` (4) has a higher level than `exists`, so the result is
 `!(exists d: D . (X && Y))`. Without the quantifier, `!X && Y`, the operand of
-`!` stops before `&&`, whose level 4 is not above 12, giving `(!X) && Y`. The
+`!` stops before `&&`, whose level 4 is not above 13, giving `(!X) && Y`. The
 quantifier is what changes the outcome, by handing control to its own, much
 lower, level partway through.
 

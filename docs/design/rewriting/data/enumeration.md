@@ -183,16 +183,17 @@ paper only.
   [machine-word encoding](machine-numbers.md) of `Nat`, `@succ_nat` applied to
   a digit still rewrites. `rewrite_with` splices substitution images in
   without rewriting them (Definition 1), so they must already be normal forms.
-- **Finite sorts are materialised once.** The elements of a finite sort are
-  computed on first use, in normal form, and cached for the rest of the run.
-- **One shared context, one frame per search.** The sort plans, the limits,
-  the cache of finite sorts and the fresh-variable generator are shared, and
-  the queue and bindings live in an
+- **Finite sorts are materialised once.** The elements of every finite sort
+  are computed when the enumerator is built, in normal form.
+- **An immutable enumerator, one frame per search.** The sort plans, the limits
+  and the elements of the finite sorts belong to the `Enumerator`, which does
+  not change. The queue, the bindings and the fresh-variable generator of a
+  search live in an
   [`EnumeratorFrame`](https://mercorg.github.io/merc/merc_enumerate/struct.EnumeratorFrame.html).
-  A search can therefore run while another is suspended inside a rewrite
-  call, which is what nested quantifiers need. Because the generator is
-  shared and not reset in between, the fresh variables of the inner search
-  differ from those of the outer one, which occur free in the inner body.
+  A search nested in another one, inside a rewrite call, runs on another
+  frame, which is what nested quantifiers need. Every frame names its fresh
+  variables with a prefix of its own, so those of the inner search differ from
+  those of the outer one, which occur free in the inner body.
 
 ## The one-point rule
 

@@ -49,9 +49,9 @@ but for one parallel component at a time. This transformation sees the whole
 LPS, so it also finds a parameter that is constant only because of what the
 other components communicate to it.
 
-**Precondition.** No summation variable has the name of a process parameter
-(see the [section index](index.md)), since the substitution $[K := v]$ would
-otherwise replace the summation variable too.
+A summation variable with the name and sort of a parameter shadows it, so the
+substitution $[K := v]$ is not applied in the scope of that variable, and
+this transformation needs no renaming beforehand.
 
 ## Unused parameters
 
@@ -77,10 +77,14 @@ transformation has no precondition.
 
 ## Testing
 
-The tests apply both transformations to linearisations and compare the result
-with the input by exploring both. They include a parameter that is constant
-only because of a communication, and one that only feeds its own next value.
-For PBESs, the tests compare with mCRL2: the removal removes the parameters
-that `pbesparelm` removes, the elimination at least those that `pbesconstelm`
-removes without `--compute-conditions`, and both keep the solution of
-`pbessolve`.
+The tests apply both transformations, with the removal of unused summation
+and global variables, in random orders to random LPSs over Boolean parameters,
+and compare the result with the input up to strong bisimilarity by exploring
+both. For PBESs over Boolean parameters, random tests check that both
+transformations, alone and in either order, keep the solution, which the test
+computes by instantiating the PBES into a Boolean equation system and solving
+its nested fixpoints. A regression test covers a parameter that is reached
+through an equation without parameters. The tests also compare with mCRL2:
+the removal removes the parameters that `pbesparelm` removes, the elimination
+at least those that `pbesconstelm` removes without `--compute-conditions`, and
+both keep the solution of `pbessolve`.

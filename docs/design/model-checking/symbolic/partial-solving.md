@@ -181,12 +181,9 @@ $\cpre_\alpha/\Attr_\alpha$ is marked:
 
 ```math algorithm
 \begin{algorithmic}[1]
-\Function{Attractor}{$\alpha, u, v, V_{\mathrm{player}}, \mathit{incomplete}, \mathit{target}$}
+\Function{Attractor}{$\alpha, u, v, V_{\mathrm{player}}, \mathit{incomplete}$}
   \State $Z \gets u; \quad \mathit{todo} \gets u; \quad Z_{\mathrm{outside}} \gets v \setminus Z$
   \While{$\mathit{todo} \neq \emptyset$}
-    \If{$\mathit{target}$ given and $\mathit{target} \cap Z \neq \emptyset$}
-      \State \Return $Z$ \Comment{early exit for $\mathrm{solve}()$}
-    \EndIf
     \State $\mathit{todo} \gets \Call{ControlPredecessors}{\alpha, \mathit{todo}, Z_{\mathrm{outside}}, Z_{\mathrm{outside}}, V_{\mathrm{player}}, \mathit{incomplete}} \setminus Z$
     \State $Z \gets Z \cup \mathit{todo}$
     \State $Z_{\mathrm{outside}} \gets Z_{\mathrm{outside}} \setminus \mathit{todo}$
@@ -202,6 +199,10 @@ since Definition 1 wants the ordinary attractor, not the safe one.
 `ComputeTotalGraph`'s two attractor calls (one per player, over the
 already-resolved `winning` sets) and `MonotoneAttractor`'s inner loop (below)
 both go through this same pair with the real `incomplete` set.
+
+This is the frontier attractor. The solver can use the chaining or saturation attractor instead
+(see [Zielonka's algorithm, computing the attractor](zielonka.md#computing-the-attractor)); they
+compute the same set with the same `incomplete` handling, but with different layers.
 
 ## Two things the paper calls "safe"
 
@@ -423,8 +424,7 @@ priority or concludes there isn't one:
 
 ```math algorithm
 \begin{algorithmic}[1]
-\Function{DetectFatalAttractors}{$\mathit{epg}, \mathit{incomplete}, w_0, w_1$}
-  \State $\mathit{winning} \gets [w_0, w_1]$
+\Function{DetectFatalAttractors}{$\mathit{epg}, \mathit{incomplete}, \mathit{partial\_solution}$}
   \State $\mathit{total} \gets \Call{ComputeTotalGraph}{\ldots}$ \Comment{+ early exit}
   \State $V_{\mathrm{player}} \gets \Call{Players}{\mathit{total}}$
   \For{$(c, \mathit{block}) \in \mathit{game}.\Call{Priorities}{}$} \Comment{ascending under max-parity}
@@ -446,10 +446,29 @@ priority or concludes there isn't one:
 \end{algorithmic}
 ```
 
-Unlike the other three solvers, this one accumulates no strategy across
-iterations at all: a vertex can belong to fatal attractors at *different*
-priorities on different outer-loop iterations before it is finally claimed,
-and no attempt is made to reconcile that history into one strategy.
+When strategies are computed, a fatal attractor $Z \supseteq X$ contributes two
+pieces of a layered strategy (see
+[Zielonka's algorithm, strategy representation](zielonka.md#strategy-representation)):
+the layers $[X, M_1, M_2, \dots]$ of the monotone attractor, and the layers of the
+attractor into $Z$. In the first piece a vertex of $\alpha$ in $M_i$ has an edge into
+$X \cup M_{i-1}$, and a vertex of $\bar\alpha$ in $M_i$ has all its edges into
+$X \cup M_1 \cup \dots \cup M_{i-1}$. Following the first piece, play therefore returns
+to $X$ after finitely many steps through vertices of priority at most $c$, so $c$ is the
+highest priority seen infinitely often and $\alpha$ wins.
+
+A vertex can belong to fatal attractors at different priorities. The first one
+that claims it decides its moves: the layers after the first of a later piece leave
+out every vertex $\alpha$ has already won, as sources and as targets. This takes no
+move away from a vertex that is not yet won. Every region claimed earlier was closed
+by an attractor within the subgame, so a vertex of $\alpha$ outside it has no edge
+into it. Only vertices already won lose moves, and they keep those of the piece that
+claimed them. A play that follows the combined strategy can then only move into a
+region claimed at the same time or earlier, so it eventually stays in one region and
+is won there.
+
+These strategies are not covered by Theorem 3 below, which is about the winning
+regions. They are checked by randomized tests that solve the game restricted to the
+strategy, both on complete games and with a changing set of unexplored vertices.
 
 <a id="thm-fatal-attractors-are-sound"></a>**Theorem 3 (fatal attractors are sound).** For the original formulation of Huth,
 Kuo and Piterman, on a complete game ($I = \emptyset$),

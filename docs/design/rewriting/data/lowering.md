@@ -4,7 +4,8 @@ Lowering is the last phase of [type checking](../../language/typechecking/index.
 [`merc_lowering`](https://github.com/MERCorg/merc/tree/main/crates/language/lowering). It walks the typing produced by
 [sort inference](../../language/typechecking/sort-inference.md) and emits maximally shared terms
 ([Terms, Definition 2](../terms/aterms.md#def-maximal-sharing)), of type
-[`DataExpression`](https://mercorg.github.io/merc/merc_data/),
+[`DataExpression`](https://mercorg.github.io/merc/merc_data/)
+([Data expressions](data-expressions.md)),
 materializing the implicit coercions as explicit function applications: numeric
 up-casts become the Appendix-B constructor chains, and finite-to-unbounded
 container widenings become the corresponding set/bag constructors. Number

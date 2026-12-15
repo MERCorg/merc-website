@@ -149,7 +149,8 @@ representations.
    messages and the [typing information](#typing-information) refer to.
 3. **The term representation**: maximally shared terms
    ([Terms, Definition 2](../../rewriting/terms/aterms.md#def-maximal-sharing)) in the
-   binary format of the mCRL2 toolset. Terms have no spans and no overloading:
+   binary format of the mCRL2 toolset
+   ([Data expressions](../../rewriting/data/data-expressions.md)). Terms have no spans and no overloading:
    every function symbol carries its sort, and every coercion is an explicit
    application. Rewriting, state-space exploration and the solvers consume this
    representation.

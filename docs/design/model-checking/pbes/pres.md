@@ -12,7 +12,12 @@ example the probability that a property holds or the expected reward, on
 probabilistic processes, just like PBESs are for ordinary modal formulas.
 mCRL2 implements them in its `pres` library, with `lps2pres` translating a
 linear stochastic process and a formula to a PRES, and `pressolve` solving it.
-merc does not implement PRESs.
+merc type checks PRESs in
+[`merc_pres`](https://mercorg.github.io/merc/merc_pres/index.html)
+([Specification type checking](../../language/specification/index.md#equation-systems)),
+and does not yet implement lowered PRES terms or a solver; a lowered term
+representation follows the same layering over data expressions as PBESs
+([Data expressions, Definition 4](../../rewriting/data/data-expressions.md#def-layered-ir)).
 
 ## Syntax
 

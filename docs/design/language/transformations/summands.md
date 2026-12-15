@@ -23,7 +23,9 @@ variables that occur free in neither its condition, nor its multi-action, nor
 its next state, as part of mCRL2's `lpssumelm`. Such a variable multiplies the
 summand by the values of its sort, all with the same transition, and keeping
 it would make the explorer enumerate a sort that may be infinite or have no
-constructors. `remove_unused_global_variables` removes the global variables
+constructors. This requires the sort to be non-empty: a summand that sums over
+an empty sort has no transitions, while the summand without the variable has
+them. `remove_unused_global_variables` removes the global variables
 that occur free nowhere in the LPS.
 
 The linearisation applies them in its

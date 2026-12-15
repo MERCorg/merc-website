@@ -50,6 +50,9 @@ maximally shared terms, so that equality and hashing take constant time and the
 long chains that, for example, quantifier enumeration produces are cheap to
 copy. Use `PbesExpressionRef::kind` to match on the top-level shape of an
 expression. The Boolean constants are the data literals `true` and `false`.
+[Data expressions, Definition 4](../../rewriting/data/data-expressions.md#def-layered-ir)
+describes how `PbesExpression`, its visitors and its memoised fold layer on top
+of data expressions in the same term pool.
 
 ## Simple formulas {#simple-formulas}
 
