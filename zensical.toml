@@ -71,6 +71,7 @@ nav = [
         "design/rewriting/rewriters/condition-caching.md",
       ] },
       { "Data" = [
+        "design/rewriting/data/data-expressions.md",
         "design/rewriting/data/machine-numbers.md",
         "design/rewriting/data/enumeration.md",
         "design/rewriting/data/quantifiers.md",

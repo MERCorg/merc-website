@@ -255,4 +255,7 @@ Conversions between two typed terms, such as from `DataFunctionSymbol` to
 in the same way: widening to `DataExpression` cannot fail, narrowing to
 `DataFunctionSymbol` fails, in debug builds, on a variable. Only some of these
 conversions exist for the borrowed types (they are dashed in the diagram above);
-a borrowed term can otherwise be converted through `ATermRef`.
+a borrowed term can otherwise be converted through `ATermRef`. [Data
+expressions](../data/data-expressions.md) describes how `merc_data` builds
+classifications and visitors on top of this mechanism, and how crates such as
+`merc_pbes` layer equation-system expressions over them.
