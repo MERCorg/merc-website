@@ -40,7 +40,8 @@ monotone, i.e. no propositional variable occurs under an odd number of
 negations. The order of the equations matters: earlier equations take priority
 over later ones. A PBES comes with an initial state $X(e)$, the instantiation
 whose truth value is of interest, and may declare *global variables*, which can
-occur free in every equation and stand for arbitrary values.
+occur free in every equation and stand for arbitrary values, see
+[Global variables](../../language/transformations/global-variables.md).
 
 In merc, `Pbes`
 stores the data specification, the global variables, the equations and the

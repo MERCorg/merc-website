@@ -38,10 +38,8 @@ constant set.
 
 Values are compared after rewriting, and two values are equal only when the
 rewriter shows it, so a parameter may be kept although it is constant, but is
-never removed when it is not. An expression that the rewriters do not
-support, such as a lambda, cannot be rewritten after the substitution: a
-parameter that occurs in one is kept, and a condition of that form counts as
-true.
+never removed when it is not. The transformation requires that the rewriter
+supports every data expression of the LPS. This precondition is not checked.
 
 The linearisation also eliminates constant parameters, in
 [Phase 9](../linearisation/implementation/linear-process.md#phase-9-assembly),

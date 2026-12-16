@@ -53,7 +53,8 @@ q ::= q \parallel q \mid \Gamma_C(q) \mid \nabla_V(q) \mid \partial_B(q)
 for a set $C$ of communications (`comm`), a set $V$ of multisets of names
 (`allow`), sets $B$ and $I$ of names (`block` and `hide`), and a renaming $R$
 of names (`rename`), over a sequential term $p$. A global variable stands for
-an arbitrary value of its sort.
+an arbitrary value of its sort, see
+[Global variables](../../transformations/global-variables.md).
 
 A *communication* $a_1 \mid \cdots \mid a_n \to c$ replaces actions with the
 names $a_1, \ldots, a_n$ and equal arguments $e$ by the single action $c(e)$.

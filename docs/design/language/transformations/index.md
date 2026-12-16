@@ -15,6 +15,8 @@ The pages of this section, in reading order:
 
 - [The one-point rule](one-point-rule.md): eliminating the summation variables
   that a condition fixes to a single value.
+- [Global variables](global-variables.md): when the values of the global
+  variables do not matter, and replacing them by a value.
 - [Parameters](parameters.md): eliminating constant parameters and removing
   the parameters that the behaviour does not depend on.
 - [Summands](summands.md): rewriting conditions, removing duplicate and
@@ -32,22 +34,22 @@ with that information.
 
 A transformation does not check which transformations came before it. Where
 it needs the LPS in a certain shape, it says so as a precondition, which the
-code checks in debug builds:
+code checks in debug builds. The first two preconditions of the table are not
+checked:
 
 | Transformation | Requires first |
 |---|---|
+| instantiating global variables | [insensitivity](global-variables.md#def-insensitive) to their values |
+| constant parameter elimination | data expressions that the rewriter supports |
 | one-point rule | global variables instantiated, conditions in normal form, first-order data |
-| constant parameter elimination | name clashes resolved |
 | unreachable summand removal | name clashes resolved |
 | clustering | name clashes resolved |
 
 *Resolving name clashes* renames every summation variable that has the name of
 a process parameter. The fresh names occur nowhere in the LPS, so it can be
 applied at any point. *Instantiating global variables* replaces every global
-variable by one closed value of its sort. A global variable stands for an
-arbitrary value, so the result is the transition system for that choice, which
-is bisimilar to the input only when its behaviour does not depend on the
-value, as for the don't-care variables that the linearisation introduces.
+variable by one closed value of its sort, which gives a bisimilar LPS when the
+input is [global variable insensitive](global-variables.md#def-insensitive).
 
 Before the explorers explore an LPS, `preprocess` applies the transformations
 that the exploration tools of the mCRL2 toolset apply, in this order:
@@ -64,8 +66,8 @@ that the exploration tools of the mCRL2 toolset apply, in this order:
    to its normal form, so that it is rewritten once rather than in every state.
 
 The parameter transformations are not specific to linear processes. They are
-implemented once in `merc_equations` for every parameterised equation system,
-LPSs, PBESs and PRESs alike, and `merc_lps` applies them to the single equation
+implemented once in `merc_equations` for parameterised equation systems, LPSs
+and PBESs alike, and `merc_lps` applies them to the single equation
 of an LPS.
 
 No transformation is formalised in Lean. Each page states the argument for

@@ -54,6 +54,7 @@ nav = [
       { "Transformations" = [
         "design/language/transformations/index.md",
         "design/language/transformations/one-point-rule.md",
+        "design/language/transformations/global-variables.md",
         "design/language/transformations/parameters.md",
         "design/language/transformations/summands.md",
       ] },
