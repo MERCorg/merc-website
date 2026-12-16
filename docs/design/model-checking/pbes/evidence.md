@@ -73,9 +73,13 @@ constants and closed instantiations. Then
   Even otherwise;
 - $X(v)$ has the priority of the alternation depth of its equation, such that
   the first equation has the highest priority, a $\nu$ equation an even one and
-  a $\mu$ equation an odd one; subformula vertices and $\top$ have priority 0,
-  and $\bot$ has priority 1;
+  a $\mu$ equation an odd one; subformula vertices have the lowest priority of
+  any equation, $\top$ has priority 0, and $\bot$ has priority 1;
 - $\top$ and $\bot$ have a self-loop.
+
+The priority of a subformula vertex does not influence the winner: its
+successors stem from strict subformulas, so every cycle through it contains an
+instantiation, whose priority is at least as high.
 
 $X(v)$ holds in $\PBES$ iff Even wins from the vertex $X(v)$. A quantifier
 $\exists e \ldotp \varphi$ is eliminated by enumerating the values of $e$ that
@@ -287,14 +291,12 @@ sink. The design decisions are as follows.
   instantiation with free variables unchanged, which is sound but enlarges the
   second phase; it only arises for an explorer that applies the guide before
   eliminating the quantifiers.
-- **Quantifiers are simplified first.** As mCRL2's `pbesinst_lazy`, the
-  explorer first applies `simplify_quantifiers_pbes`, which removes quantified
-  variables that do not occur in the body and moves the operands that do not
-  use them out of the quantifier. A quantified variable that the guard does not
-  constrain and whose sort is not finite is then reported as an error instead of
-  enumerating without end. Unlike mCRL2, global variables are not instantiated,
-  and the one-point rule and the ordering of quantified variables are not
-  applied.
+- **The PBES is preprocessed first.** As mCRL2's `pbesinst_lazy`, `preprocess`
+  instantiates the global variables, moves the quantifiers inwards, applies the
+  [one-point rule](../../language/transformations/one-point-rule.md), and orders
+  the quantified variables. The explorer does not change its input, and
+  rejects a PBES with global variables. Both phases must explore PBESs that were
+  preprocessed in the same way, since their instantiations are compared.
 - **Self-loops are kept.** mCRL2's structure graph simplifies $\nu X = X$ to a
   vertex decorated $\TRUE$, for which `rewrite_star_substitution` has a special
   case. The explorer keeps the edge from $X$ to itself, so $X \in \Ret(X)$ and
