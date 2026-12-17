@@ -18,21 +18,21 @@ condition, and a summand whose condition is $\mathit{false}$ has no
 transitions. A condition that the rewriters do not support, such as one with a
 lambda, is left as it is.
 
-`remove_unused_summation_variables` removes from every summand the summation
+`simplify` removes the unused variables of an LPS: from every summand the summation
 variables that occur free in neither its condition, nor its multi-action, nor
 its next state, as part of mCRL2's `lpssumelm`. Such a variable multiplies the
 summand by the values of its sort, all with the same transition, and keeping
 it would make the explorer enumerate a sort that may be infinite or have no
 constructors. This requires the sort to be non-empty: a summand that sums over
 an empty sort has no transitions, while the summand without the variable has
-them. `remove_unused_global_variables` removes the global variables
-that occur free nowhere in the LPS.
+them. It also removes the global variables that occur free nowhere in the LPS.
+The process parameters are left to [parameter elimination](parameters.md).
 
 The linearisation applies them in its
 [cleanup](../linearisation/implementation/linear-process.md#phase-12-cleanup):
 it rewrites the conditions when it is given a rewriter, and otherwise only
 removes the summands whose condition is the literal $\mathit{false}$, and it
-removes the unused summation variables when that option is set.
+removes the unused variables when that option is set.
 
 ## Duplicate summands
 

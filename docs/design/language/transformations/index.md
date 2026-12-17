@@ -27,15 +27,14 @@ The pages of this section, in reading order:
 A transformation takes and returns a `LinearProcessSpecification`. One that
 removes or replaces variables, parameters or summands also returns what it
 removed or replaced, so that a state or a trace of the result can be related
-to the input. A `TransformedLps` holds an LPS together with the
-complete data specification from which a rewriter is built, and records the
-transformations applied to it in order, each as an `AppliedTransformation`
-with that information.
+to the input. The result is again an ordinary LPS, which can be written to a
+file or transformed further, so the caller can apply the transformations in any
+order.
 
 A transformation does not check which transformations came before it. Where
 it needs the LPS in a certain shape, it says so as a precondition, which the
-code checks in debug builds. The first two preconditions of the table are not
-checked:
+code checks in debug builds. Every transformation needs a well-typed LPS with
+normalised sorts. The first two preconditions of the table are not checked:
 
 | Transformation | Requires first |
 |---|---|
@@ -51,19 +50,43 @@ applied at any point. *Instantiating global variables* replaces every global
 variable by one closed value of its sort, which gives a bisimilar LPS when the
 input is [global variable insensitive](global-variables.md#def-insensitive).
 
-Before the explorers explore an LPS, `preprocess` applies the transformations
-that the exploration tools of the mCRL2 toolset apply, in this order:
+The table lists the functions that a caller can apply.
 
-1. instantiate the global variables;
-2. order the summation variables of every summand, those of enumerated sorts
-   with the most elements first, then those of other finite sorts, then the
+## Preparation by the explorers
+
+The explorers accept every well-typed LPS without global variables; they reject
+one that has them, since instantiating them relies on insensitivity, which only
+the user can ensure. An explorer does not need the caller to transform the LPS
+first. It prepares the LPS itself, as a `TransformedLps`, with the
+transformations that only make the exploration faster:
+
+1. apply the [one-point rule](one-point-rule.md);
+2. [simplify](summands.md#conditions-and-unused-variables), which removes unused
+   variables;
+3. order the summation variables of every summand. Variables of enumerated sorts
+   with the most elements come first, then those of other finite sorts, then the
    rest, which is the order in which the
    [enumerator](../../rewriting/data/enumeration.md#variable-order) expands them;
-3. resolve name clashes;
-4. rewrite the condition of every summand to normal form;
-5. apply the [one-point rule](one-point-rule.md);
-6. replace every maximal closed subterm of a summand by a fresh variable bound
-   to its normal form, so that it is rewritten once rather than in every state.
+4. replace every maximal closed subterm of a summand by a fresh variable, so that
+   it is rewritten once rather than in every state.
+
+The last step gives summands with free variables, which only have a meaning
+together with the substitution $\sigma$ that maps these variables to closed
+normal forms. A `TransformedLps` therefore holds the LPS, its complete data
+specification and $\sigma$. Its `to_lps` applies $\sigma$, which gives an
+ordinary LPS again. mCRL2's `pbesreach.h` does not keep $\sigma$, and its tool
+disables the step for that reason.
+
+The preparation can be switched off. The explorer then only completes the data
+specification and resolves name clashes, which it needs for a correct result.
+This matters for equations that do not terminate on every term: steps 1 and 4
+rewrite conditions before their variables have a value, and closed subterms that
+the exploration may never reach.
+
+A PBES explorer prepares its input in the same way, as a `TransformedPbes`: it
+simplifies, applies the one-point rule to the quantifiers, orders the quantified
+variables and replaces the constants. Moving the quantifiers inwards changes the
+formulas more, and is left to the caller.
 
 The parameter transformations are not specific to linear processes. They are
 implemented once in `merc_equations` for parameterised equation systems, LPSs
@@ -73,5 +96,5 @@ of an LPS.
 No transformation is formalised in Lean. Each page states the argument for
 bisimilarity. The tests check it for the parameter and summand transformations
 by exploring the input and the result with a reference explorer and comparing
-them up to strong bisimilarity, and for the preprocessing by comparing the
-numbers of states and transitions with those of `lps2lts` on the input.
+them up to strong bisimilarity, with and without the preparation. They also
+compare the numbers of states and transitions with those of `lps2lts`.

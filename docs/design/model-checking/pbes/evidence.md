@@ -291,12 +291,13 @@ sink. The design decisions are as follows.
   instantiation with free variables unchanged, which is sound but enlarges the
   second phase; it only arises for an explorer that applies the guide before
   eliminating the quantifiers.
-- **The PBES is preprocessed first.** As mCRL2's `pbesinst_lazy`, `preprocess`
-  instantiates the global variables, moves the quantifiers inwards, applies the
-  [one-point rule](../../language/transformations/one-point-rule.md), and orders
-  the quantified variables. The explorer does not change its input, and
-  rejects a PBES with global variables. Both phases must explore PBESs that were
-  preprocessed in the same way, since their instantiations are compared.
+- **The PBES is prepared first.** The explorer rejects a PBES with global
+  variables, and otherwise
+  [prepares it](../../language/transformations/index.md#preparation-by-the-explorers)
+  itself. The guide does not see the variables that this introduces for
+  constants, since it is applied to closed right-hand sides. The two phases
+  compare their instantiations, so a transformation that changes the equations
+  or their parameters must be applied to the PBESs of both.
 - **Self-loops are kept.** mCRL2's structure graph simplifies $\nu X = X$ to a
   vertex decorated $\TRUE$, for which `rewrite_star_substitution` has a special
   case. The explorer keeps the edge from $X$ to itself, so $X \in \Ret(X)$ and

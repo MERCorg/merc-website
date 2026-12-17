@@ -3,8 +3,8 @@
 This page defines the transformation that eliminates the summation variables
 of a summand whose value its condition fixes, by the one-point rule of
 [Data enumeration](../../rewriting/data/enumeration.md#the-one-point-rule).
-It is `one_point_rule_rewrite` of `merc_lps`, the fifth step of the
-preprocessing before exploration (see the [section index](index.md)). It
+It is `one_point_rule_rewrite` of `merc_lps`, the first step
+with which an explorer prepares an LPS (see the [section index](index.md)). It
 assumes [Processes and linear processes](../linearisation/theory/processes.md)
 and the one-point rule itself, which is not repeated here.
 
@@ -71,7 +71,7 @@ result is related to the input through these, by adding the eliminated
 variables to the summand that took the step.
 
 The rewriter does not support binders under a substitution, so this
-transformation, and with it the preprocessing before exploration, fails on an
+transformation, and with it the preparation by the explorer, fails on an
 LPS with higher-order data such as lambdas.
 
 The transformation is static. It sees the conjuncts of the condition as

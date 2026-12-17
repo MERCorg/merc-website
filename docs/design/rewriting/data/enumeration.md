@@ -229,7 +229,9 @@ so they are recognised as they are rather than first rewritten to `!=`.
 The rule is a preprocessing step that the caller is responsible for, available as
 [`simplify_one_point`](https://mercorg.github.io/merc/merc_enumerate/fn.simplify_one_point.html)
 for a `sum` condition or a quantifier body. Neither the enumerator nor the
-rewriter applies it, so a search enumerates exactly the variables it is given,
+rewriter applies it, while the
+[explorers](../../language/transformations/index.md#preparation-by-the-explorers)
+do when they prepare their input. So a search enumerates exactly the variables it is given,
 and the cost of looking for one-point shapes is paid once rather than for
 every quantifier the rewriter reaches.
 

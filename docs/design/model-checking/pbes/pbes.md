@@ -81,9 +81,6 @@ dualities between the quantifiers and the fixpoint operators.
 
 - the names of the equations, of the parameters of each equation, and of the
   global variables are unique;
-- a quantifier variable has a different name than the parameters of its
-  equation and than the variables of the quantifiers it occurs in, and it is not
-  a global variable;
 - every free variable is a global variable;
 - every instantiation, including the initial state, refers to a declared
   propositional variable, with as many arguments as it has parameters and of
@@ -94,10 +91,13 @@ checks Definition 4. Sorts are compared as terms, so they must be normalised, wh
 them modulo sort aliases. Unlike mCRL2, merc also rejects an instantiation of an
 undeclared propositional variable.
 
-The second condition, that no quantifier *shadows* another variable, is not
-only a matter of hygiene. Transformations such as the
-[SRF transformation](srf_transformation.md#variable-capture) move conditions
-from outside a quantifier to underneath it, which silently changes their meaning
-when the quantifier binds a variable of the same name. The parser of mCRL2
-renames such variables, but its PBES library does not check for them, so a PBES
-that is constructed or read in another way can still violate this condition.
+A quantifier may *shadow* another variable: it may have the name of a parameter
+of its equation, of a variable of a quantifier that it occurs in, or of a global
+variable. An occurrence then refers to the innermost binder, so the PBES has a
+well-defined meaning, and the explorer supports it. Transformations such as the
+[SRF transformation](srf_transformation.md#variable-capture) do not: they move
+conditions from outside a quantifier to underneath it, which silently changes
+their meaning when the quantifier binds a variable of the same name. Such a
+transformation requires `Pbes::check_no_shadowing` of its input. The parser of
+mCRL2 renames such variables, but its PBES library does not check for them, so a
+PBES that is constructed or read in another way can have them.
