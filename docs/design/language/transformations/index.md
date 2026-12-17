@@ -54,21 +54,30 @@ The table lists the functions that a caller can apply.
 
 ## Preparation by the explorers
 
-The explorers accept every well-typed LPS without global variables; they reject
-one that has them, since instantiating them relies on insensitivity, which only
-the user can ensure. An explorer does not need the caller to transform the LPS
-first. It prepares the LPS itself, as a `TransformedLps`, with the
-transformations that only make the exploration faster:
+The explorers accept every well-typed LPS, and do not need the caller to
+transform it first. An explorer prepares the LPS itself, as a `TransformedLps`:
+it completes the data specification and resolves name clashes, which it needs for
+a correct result, and then applies a list of transformations one by one, each of
+which is an `LpsTransformation`. The usual ones are, in this order:
 
-1. apply the [one-point rule](one-point-rule.md);
-2. [simplify](summands.md#conditions-and-unused-variables), which removes unused
+1. [instantiate the global variables](global-variables.md), which relies on
+   insensitivity, which only the user can ensure;
+2. apply the [one-point rule](one-point-rule.md);
+3. [simplify](summands.md#conditions-and-unused-variables), which removes unused
    variables;
-3. order the summation variables of every summand. Variables of enumerated sorts
+4. order the summation variables of every summand. Variables of enumerated sorts
    with the most elements come first, then those of other finite sorts, then the
    rest, which is the order in which the
    [enumerator](../../rewriting/data/enumeration.md#variable-order) expands them;
-4. replace every maximal closed subterm of a summand by a fresh variable, so that
+5. replace every maximal closed subterm of a summand by a fresh variable, so that
    it is rewritten once rather than in every state.
+
+Constant parameter elimination and unused parameter removal can be added to the
+list. The `TransformedLps` records every transformation with what it did, such as
+the values of the global variables, the eliminated variables and the removed
+parameters, so that a result can be related to the original LPS. An LPS that
+still has global variables afterwards is rejected, since these would otherwise
+end up in the states as distinct values.
 
 The last step gives summands with free variables, which only have a meaning
 together with the substitution $\sigma$ that maps these variables to closed
@@ -77,16 +86,19 @@ specification and $\sigma$. Its `to_lps` applies $\sigma$, which gives an
 ordinary LPS again. mCRL2's `pbesreach.h` does not keep $\sigma$, and its tool
 disables the step for that reason.
 
-The preparation can be switched off. The explorer then only completes the data
-specification and resolves name clashes, which it needs for a correct result.
-This matters for equations that do not terminate on every term: steps 1 and 4
-rewrite conditions before their variables have a value, and closed subterms that
-the exploration may never reach.
+Nothing can follow the last step, since the other transformations need an LPS
+without free variables; the explorer rejects such a list.
 
-A PBES explorer prepares its input in the same way, as a `TransformedPbes`: it
-simplifies, applies the one-point rule to the quantifiers, orders the quantified
-variables and replaces the constants. Moving the quantifiers inwards changes the
-formulas more, and is left to the caller.
+The caller can leave out transformations. This matters for equations that do not
+terminate on every term: steps 2 and 5 rewrite conditions before their variables
+have a value, and closed subterms that the exploration may never reach. The
+option `--no-preprocess` of the tool only keeps step 1.
+
+A PBES explorer prepares its input in the same way, as a `TransformedPbes` with a
+list of `PbesTransformation`s: it instantiates the global variables, simplifies,
+applies the one-point rule to the quantifiers, orders the quantified variables and
+replaces the constants. Moving the quantifiers inwards changes the formulas more,
+so it is available but not one of the usual ones.
 
 The parameter transformations are not specific to linear processes. They are
 implemented once in `merc_equations` for parameterised equation systems, LPSs
