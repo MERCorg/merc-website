@@ -245,12 +245,12 @@ Three things make this sound.
   and takes a frame off it for as long as its search runs, so a search that
   starts inside a rewrite call of another one never touches the outer queue
   or bindings.
-- **One prefix of fresh names per frame.** The inner body contains the outer
-  search's fresh variables free. Every frame names its fresh variables with a
-  prefix that no other frame has, so the inner search never generates one of
-  them, which would merge two distinct unknowns. A search reports only
-  branches in which all its fresh variables are bound, so they never occur in
-  its result, and the next search on the same frame may generate them again.
+- **One generator of fresh names per context.** The inner body contains the outer
+  search's fresh variables free. Nested searches take their fresh variables
+  from the same generator, so the inner search never generates one of
+  them, which would merge two distinct unknowns. No fresh variable of a context
+  occurs free in a result of the rewriter, so threads whose contexts generate
+  the same names can exchange results.
 
 ## Binders in right-hand sides
 
@@ -287,7 +287,7 @@ under $x \mapsto y$. Since `y` is in the range, the bound `y` is renamed to
 `exists y . g(y, y)`.
 
 Only the innermost rewriter and the
-`JittyRewriter`,
+[`JittyRewriter`](https://mercorg.github.io/merc/merc_sabre/struct.JittyRewriter.html),
 which share its machine ([Just-in-time rewriting](../rewriters/jitty.md#one-machine-for-both-rewriters)),
 do this. The jitty rewriter rewrites the free variables of such a binder before
 the rule applies ([Just-in-time rewriting, Definition 2](../rewriters/jitty.md#def-needed-argument)),

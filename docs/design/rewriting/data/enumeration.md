@@ -16,7 +16,7 @@ for $\forall$), and generating the successors of an LPS summand
 `sum d: D . c(d) -> a(d) . P(d)` needs every value of `d` that makes the
 condition true. The [`merc_enumerate`](https://mercorg.github.io/merc/merc_enumerate/index.html)
 crate implements both with one search, driven by any
-[`RewriteEngine`](https://mercorg.github.io/merc/merc_sabre/trait.RewriteEngine.html).
+[`Rewriter`](https://mercorg.github.io/merc/merc_sabre/trait.Rewriter.html).
 This page defines what that search computes (Definitions 1 to 4), describes
 the algorithm and its correctness (Theorems 1 and 2), and the one-point rule
 that callers apply before searching. [Quantifiers in the rewriter](quantifiers.md)
@@ -38,7 +38,7 @@ The term $t$ may be open: a variable of $t$ only matches a variable of a
 left-hand side, so it behaves as an unknown constant. A rewriter computes
 $\nf(t\sigma)$ for a substitution whose images are normal forms, and splices
 those images in without rewriting them again; this is
-[`RewriteEngine::rewrite_with`](https://mercorg.github.io/merc/merc_sabre/trait.RewriteEngine.html#method.rewrite_with).
+[`Rewriter::rewrite_with`](https://mercorg.github.io/merc/merc_sabre/trait.Rewriter.html#method.rewrite_with).
 
 Throughout, the rewrite system is assumed to be sound for the specification
 (the soundness assumption for the rewrite system):
@@ -184,16 +184,19 @@ paper only.
   a digit still rewrites. `rewrite_with` splices substitution images in
   without rewriting them (Definition 1), so they must already be normal forms.
 - **Finite sorts are materialised once.** The elements of every finite sort
-  are computed when the enumerator is built, in normal form.
-- **An immutable enumerator, one frame per search.** The sort plans, the limits
-  and the elements of the finite sorts belong to the `Enumerator`, which does
-  not change. The queue, the bindings and the fresh-variable generator of a
-  search live in an
+  are computed in normal form when a search first needs them, once per context.
+- **An immutable enumerator, one context per thread, one frame per search.** The
+  sort plans and the limits belong to the `Enumerator`, which does not change,
+  so threads share it. The elements of the finite sorts and the generator of
+  fresh variables are in an
+  [`EnumeratorContext`](https://mercorg.github.io/merc/merc_enumerate/struct.EnumeratorContext.html),
+  of which every thread has its own. The queue and the bindings of a search are
+  in an
   [`EnumeratorFrame`](https://mercorg.github.io/merc/merc_enumerate/struct.EnumeratorFrame.html).
   A search nested in another one, inside a rewrite call, runs on another
-  frame, which is what nested quantifiers need. Every frame names its fresh
-  variables with a prefix of its own, so those of the inner search differ from
-  those of the outer one, which occur free in the inner body.
+  frame of the same context, which is what nested quantifiers need. The
+  searches of a context share its generator, so the fresh variables of the inner
+  search differ from those of the outer one, which occur free in the inner body.
 
 ## The one-point rule
 

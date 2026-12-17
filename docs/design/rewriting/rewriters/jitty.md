@@ -19,9 +19,10 @@ symbol prescribes, after
 > [DOI](https://doi.org/10.1016/S1571-0661(04)00267-1)
 
 This page defines strategies and jitty normalisation (Definitions 1 to 5), and
-states their correctness (Theorems 1 and 2). The jitty rewriter is not exposed
-by the current `merc_sabre` crate; [Innermost rewriting](innermost.md)
-describes the current implementation. It assumes
+states their correctness (Theorems 1 and 2). The
+[`JittyRewriter`](https://mercorg.github.io/merc/merc_sabre/struct.JittyRewriter.html) of
+[`merc_sabre`](https://mercorg.github.io/merc/merc_sabre/index.html) implements them, and
+`merc-rewrite` and `merc-lps` offer it as the rewriter `jitty`. The page assumes
 [Conditional rewriting, Definitions 1 and 2](conditional-rewriting.md#def-conditional-rewrite-system)
 and [The set automaton, Definition 1](set-automaton.md#def-position).
 
@@ -190,11 +191,10 @@ Neither theorem is formalised in Lean; Theorem 2 rests on the proof idea
 above. A jitty normalisation can terminate where innermost rewriting does not,
 as for `exp` above.
 
-## Previous implementation in merc
+## Implementation
 
-The following implementation details describe a former merc version. Its
-`JittyRewriter` generated the strategy of every symbol with rules (Definition 3)
-and kept those of the lazy symbols (Definition 4). Three kinds of symbol stay eager regardless:
+The `JittyRewriter` generates the strategy of every symbol with rules (Definition 3)
+and keeps those of the lazy symbols (Definition 4). Three kinds of symbol stay eager regardless:
 constants, symbols whose rules apply them to different numbers of arguments
 (higher-order application), and the machine-word operations that are
 [evaluated natively](../data/machine-numbers.md#machine-word-encoding), which need all
@@ -204,9 +204,9 @@ its arguments are.
 
 ### One machine for both rewriters
 
-The former `JittyRewriter` and
+The `JittyRewriter` and the
 [`InnermostRewriter`](https://mercorg.github.io/merc/merc_sabre/struct.InnermostRewriter.html)
-used the same rewriting machine, differing only in when they rewrote the
+use the same rewriting machine and differ only in when they rewrite the
 arguments of a symbol, so that comparing them measures the strategies and
 nothing else. The innermost rewriter rewrites every argument, from left to
 right, before the symbol is matched; the jitty rewriter runs the strategy of a
@@ -284,12 +284,12 @@ right-hand side asks for is never rewritten, and costs nothing but its slot.
 
 Rewrite steps, symbol comparisons, condition cache hits, and the number of
 applications of every rule are counted by
-`RewriteMetrics`,
+[`RewriteMetrics`](https://mercorg.github.io/merc/merc_sabre/struct.RewriteMetrics.html),
 which `merc_sabre` only gathers when its `metrics` feature is enabled, since
-counting slows down every step. Each rewriter returns the metrics of its last
-rewrite through `metrics`. The `merc-rewrite` tool, built with its `metrics`
-feature, logs them after every rewrite of its `innermost` and `sabre`
-rewriters; it does not offer the jitty rewriter.
+counting slows down every step. The context of a rewriter returns the metrics of
+its last rewrite. The `merc-rewrite` tool, built with its `metrics`
+feature, logs them after every rewrite of its `innermost`, `jitty` and `sabre`
+rewriters.
 
 ## Performance
 
