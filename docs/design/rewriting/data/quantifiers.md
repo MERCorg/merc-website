@@ -245,10 +245,11 @@ Three things make this sound.
   and takes a frame off it for as long as its search runs, so a search that
   starts inside a rewrite call of another one never touches the outer queue
   or bindings.
-- **One generator of fresh names per context.** The inner body contains the outer
+- **One generator of fresh names for nested quantifiers.** The inner body contains the outer
   search's fresh variables free. Nested searches take their fresh variables
   from the same generator, so the inner search never generates one of
-  them, which would merge two distinct unknowns. No fresh variable of a context
+  them, which would merge two distinct unknowns. An enumeration of the
+  solutions of a condition uses another generator, with another prefix. No fresh variable of a context
   occurs free in a result of the rewriter, so threads whose contexts generate
   the same names can exchange results.
 

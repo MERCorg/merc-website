@@ -197,6 +197,9 @@ paper only.
   frame of the same context, which is what nested quantifiers need. The
   searches of a context share its generator, so the fresh variables of the inner
   search differ from those of the outer one, which occur free in the inner body.
+  A quantifier in the condition of a summand is decided while the summation
+  variables are being enumerated. These searches belong to two enumerators, with
+  a context each, which name their fresh variables with different prefixes.
 
 ## The one-point rule
 

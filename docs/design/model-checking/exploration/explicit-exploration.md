@@ -315,9 +315,10 @@ priority) and Odd ($\bot$, odd priority), matching $\TRUE$ and $\FALSE$.
 The selection of Definition 1 is `LPS::prepare`, which also loads the
 parameter values of the state into a per-thread context. A summand holds no
 mutable state: everything that changes during enumeration, such as the
-rewriter, the substitution and scratch buffers, lives in the context created
-by `LPS::create_context`, one per worker. This lets all workers share one
-generator. `LPS::state_info` is called after `prepare` with the same context,
+caches of the rewriter, the substitution and scratch buffers, lives in the
+context created by `LPS::create_context`, one per worker. This lets all workers
+share one generator. The native LPS generator also shares the rewriter itself,
+so that its set automaton is built once. `LPS::state_info` is called after `prepare` with the same context,
 so a generator that computes the description as a side effect of the
 selection, as the structure-graph explorer does, reads it from there.
 
