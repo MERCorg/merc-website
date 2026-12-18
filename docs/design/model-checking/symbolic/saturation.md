@@ -404,7 +404,7 @@ So:
 
 * merc's `oxidd` dependency must not enable `manager-pointer`.
 * The capacity of `manager-index` is a hard limit, not a hint. Size
-  `--oxidd-node-capacity` for the *peak of live nodes* with headroom, not for the
+  `--node-capacity` for the *peak of live nodes* with headroom, not for the
   final diagram size.
 * The `metrics` cargo feature logs `manager.num_inner_nodes()` and the statistics
   of the operation caches once per round. That is the way to compare peak sizes of

@@ -4,17 +4,24 @@ Plan for introducing Sylvan-style *copy nodes* into the LDD implementation of th
 (`~/oxidd`, crate `oxidd-rules-ldd`) and using them for the grouped transition relations of
 `merc_symbolic`.
 
-Status: **design only, partially implemented.** A branch `ldd-copy-nodes` exists in `~/oxidd` with the
-encoding groundwork (see [Current state of the branch](#current-state-of-the-branch)); the relational
+Status: **not implemented for merc's own groups, with either backend.** The Sylvan backend of
+`merc_symbolic` supports copy nodes (`LddOps::supports_copy_nodes`): `read_sylvan` keeps them in the
+relations of a file in Sylvan's format, and Sylvan's relational product and relational predecessors, and
+therefore the Sylvan backend's saturation, interpret them. With
+the oxidd backend, `read_sylvan` splits a group whose copy nodes are all at write-only positions into groups
+that do not write those positions, and rejects a file with a copy node anywhere else. The transition groups
+that merc builds from an LPS have no copy nodes with either backend; that is the plan for merc below.
+
+For oxidd, a branch `ldd-copy-nodes` exists in `~/oxidd` with the encoding groundwork (see [Current state of the branch](#current-state-of-the-branch)); the relational
 product is untouched, so nothing works end to end yet. The analysis below comes from reading Sylvan's
 `sylvan_ldd.c`, mCRL2's `summand_group.h` and the current `oxidd-rules-ldd` sources.
 
 ## Why
 
 A transition group stores a short-vector relation `T' -> U'` over the positions it reads and writes
-(`crates/symbolic/src/symbolic_lps_explore.rs`, `SymbolicLpsGroup::learn_successors`). When several
+(`crates/transition_systems/symbolic/src/symbolic_lps_explore.rs`, `GroupLearner::learn`). When several
 summands are joined into one group — the `used`, `simple` and custom strategies of
-`crates/symbolic/src/summand_grouping.rs` — a member summand may leave a position untouched that the
+`crates/transition_systems/symbolic/src/summand_grouping.rs` — a member summand may leave a position untouched that the
 group as a whole writes.
 
 Today the member's transitions repeat the source value explicitly, and `transition_group_pattern()`
@@ -25,7 +32,7 @@ adds the position to the group's *read* set where that is needed to know the val
    fires: members agree on the positions they use, so a member that does not write `p` must read it.
 2. **A concrete value in the write slot**, which is the `used` case and the expensive one. A member
    that reads `p` but does not write it still has to carry a value there, so its transitions are
-   duplicated once per value of `p`, and `learn_successors` enumerates it once per distinct read
+   duplicated once per value of `p`, and learning enumerates it once per distinct read
    projection rather than once per projection on its own read positions.
 
 With `k` values in the column the relation grows by a factor `k`, which is exactly the blow-up copy
@@ -52,8 +59,8 @@ Given that, every short vector stored during learning is exactly `(s↾R, s'↾W
 
 Nothing is over- or under-approximated: the relational product only fires entries whose read part
 matches the source state, and a position a member leaves alone is written back with the value it had.
-This is what `test_grouping_agrees_with_ungrouped` in `crates/symbolic/tests/symbolic_lps_test.rs`
-checks, and it is the property the copy-node version has to preserve.
+So grouped and ungrouped exploration reach the same states, which is the property the copy-node
+version has to preserve.
 
 ## Copy nodes in Sylvan
 
@@ -123,7 +130,7 @@ comparisons must use an `ldd_cmp` that orders the copy value before every other 
 `Ord` must not be used on node values any more. Call sites to convert: `apply_union`, `apply_minus`,
 `apply_intersect`, `project`, `apply_relational_product`, `apply_relational_predecessor`, and
 `make_node`'s ordering assertion. Anything that iterates a relation's spine outside oxidd (merc's
-`crates/symbolic/src/ldd/cube_iter_ldd.rs` and `convert_ldd.rs`) needs the same treatment or an
+`crates/transition_systems/symbolic/src/ldd/cube_iter_ldd.rs` and `convert_ldd.rs`) needs the same treatment or an
 explicit rejection of copy nodes.
 
 ### 2. Restructure the read+write pair in `apply_relational_product`
@@ -174,11 +181,11 @@ building sets, metas and comparing results.
 
 ## Plan for merc
 
-1. **`transition_group_pattern()`** (`crates/symbolic/src/summand_grouping.rs`) drops the
+1. **`transition_group_pattern()`** (`crates/transition_systems/symbolic/src/summand_grouping.rs`) drops the
    compensating reads: the group pattern becomes the plain union of its members' patterns. The doc
    comment explaining the extra reads is replaced by the copy-node contract, and its unit test
    changes accordingly (group `[0, 2]` becomes `r-+` instead of `r++`).
-2. **Per-summand copy vector.** In `SymbolicLpsGroup::learn_successors`, for each member summand
+2. **Per-summand copy vector.** In the learning of a group (`GroupLearner::learn`), for each member summand
    compute, once at construction time, a copy flag per short-vector slot: read slot `k` is a copy iff
    the summand does not read `read_indices[k]`; write slot `m` is a copy iff the summand does not
    write `write_indices[m]`. This is exactly mCRL2's `copy` vector; store it next to `indices`.
@@ -187,13 +194,13 @@ building sets, metas and comparing results.
    actually writes; copy slots need no value from `next_state`.
 4. **Interning guard.** Assert in `SymbolicContext` that a column never reaches `u32::MAX` values, so
    a real value can never collide with the copy marker.
-5. **`.sym` I/O.** mCRL2 writes relations containing copy nodes into `.sym` files, so
-   `crates/symbolic/src/ldd/io_symbolic_lts.rs` and the BDD conversion (`crates/symbolic/src/bdd/`)
-   must either understand them or report an error instead of silently treating `u32::MAX` as a value.
-   Worth checking against a `lpsreach --groups=used` output.
-6. **Tests.** `crates/symbolic/tests/symbolic_lps_test.rs` already explores the same LPS under every
-   grouping; extend it to assert that the grouped relations are *smaller* (fewer transition vectors)
-   than the materialised ones, which is the whole point of the change.
+5. **`.sym` I/O.** mCRL2 writes relations containing copy nodes into `.sym` files.
+   `read_symbolic_lts` rejects a stream that contains one, with either backend; it has to understand
+   them once merc's groups use them. The conversions to BDDs and to an explicit LTS, and writing
+   merc's binary LDD format, reject a relation with copy nodes (`LddOps::contains_copy_nodes`).
+6. **Tests.** A test that explores the same LPS under every grouping and checks that the reachable
+   states agree, and that the grouped relations with copy nodes are *smaller* (fewer transition
+   vectors) than the materialised ones, which is the whole point of the change.
 
 ## Risks and open questions
 

@@ -17,8 +17,9 @@ A *list decision diagram* (LDD) represents a set of vectors of values
 [BvdP08]. merc stores the state sets and the transition relations of its
 symbolic tools as LDDs: `merc-sym` and `merc-lps` explore with them, and
 [`merc_symbolic`](https://mercorg.github.io/merc/merc_symbolic/index.html)
-builds on the LDD operations of the `oxidd-rules-ldd` crate of oxidd, of which
-merc uses a fork. This page defines LDDs and their well-formedness, states that
+builds on the LDD operations of a backend, either the `oxidd-rules-ldd` crate
+of merc's fork of oxidd or Sylvan, see [Decision diagrams](decision-diagrams.md).
+This page defines LDDs and their well-formedness, states that
 well-formed LDDs are canonical, and gives the union, intersection and
 difference. The projection and the relational successors are on
 [Relations on LDDs](ldd-relations.md). All statements on this page are
@@ -181,16 +182,17 @@ equal operands described below.
 
 | definition | realised by |
 |---|---|
-| LDD (Definition 1) | the inner nodes and the terminals `Empty` and `True` of `oxidd-rules-ldd` |
+| LDD (Definition 1) | the LDDs of the backend: the inner nodes and the terminals `Empty` and `True` of `oxidd-rules-ldd`, or Sylvan's `lddmc_false` and `lddmc_true` |
 | set of states | an LDD held by [`SymbolicLts`](https://mercorg.github.io/merc/merc_symbolic/struct.SymbolicLts.html) |
-| set operations | `union`, `intsec` and `diff` of `LDDFunction` in `oxidd-rules-ldd` |
+| set operations | `union`, `intersection` and `difference` of [`LddOps`](https://mercorg.github.io/merc/merc_symbolic/trait.LddOps.html), which call the backend's |
 
 The values are `u32` indices. merc interns the values of each process
 parameter in a table of its own, in the order in which exploration discovers
 them, so the order $<$ on $V$ is that discovery order and not an order on the
 data values. Canonicity only needs some fixed linear order per position.
 
-Nodes are hash-consed in one unique table per level, so by Theorem 1 two
+Nodes are hash-consed, in one unique table per level in oxidd and in one table
+for all levels in Sylvan, so by Theorem 1 two
 well-formed LDDs of the same height represent the same set exactly when they
 are the same node. The operations use this twice. They return at once when
 both operands are the same node ($X \cup X = X \cap X = X$, $X \setminus X =
@@ -200,11 +202,12 @@ once. Without the cache the recursion would follow every path and take time
 exponential in the height instead of proportional to the product of the
 sizes of the operands.
 
-A node does not store its level; the caller passes the level of the result
-down the recursion, and inserts each new node into the unique table of that
-level. When both spines carry the same value, the two recursive calls are
+A node does not store its level. In oxidd the caller passes the level of the
+result down the recursion, and inserts each new node into the unique table of
+that level. When both spines carry the same value, the two recursive calls are
 independent, and with the `multi-threading` feature oxidd evaluates them in
-parallel.
+parallel. Sylvan does the same on its workers when `--threads` is greater
+than 1.
 
 ## References
 

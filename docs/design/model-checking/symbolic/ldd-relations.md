@@ -22,9 +22,9 @@
 Symbolic exploration in merc applies the transition groups of a model to a
 set of states, and, when it learns the relation of a group on the fly,
 projects the new states onto the positions that the group reads. Both
-operations are part of the
-`oxidd-rules-ldd` crate and are used by
-[`merc_symbolic`](https://mercorg.github.io/merc/merc_symbolic/index.html).
+operations are provided by the LDD backend of
+[`merc_symbolic`](https://mercorg.github.io/merc/merc_symbolic/index.html),
+either the `oxidd-rules-ldd` crate of oxidd or Sylvan.
 This page defines the projection of a set of vectors and the successors of a
 set of vectors under a *sparse* relation, which stores only the positions it
 reads or writes, gives both algorithms, and states their correctness, which is
@@ -143,25 +143,27 @@ of height $|m|_w$, then $\textsc{Succ}(m, X, R)$ is well-formed of height $n$
 and represents $\mathrm{post}_m(\den{X}, \den{R})$. Proved in Lean as
 [`SuccessorsCorrect`](https://github.com/MERCorg/merc-verified/blob/main/lean/MercLib/Algorithms/LDD/Relational.lean).
 
-The relational predecessors, which oxidd also provides, are not covered by
+The relational predecessors, which both backends also provide, are not covered by
 this page and not formalised.
 
 ## Implementation
 
 | definition | realised by |
 |---|---|
-| projection description (Definition 1) | the meta-LDD of `LDDFunction::projection_meta` |
-| access description (Definition 2) | the meta-LDD of `LDDFunction::relation_meta` |
+| projection description (Definition 1) | the meta-LDD of `LddOps::projection_meta` |
+| access description (Definition 2) | the meta-LDD of `LddOps::relation_meta` |
 | a relation with its description | [`TransitionGroup`](https://mercorg.github.io/merc/merc_symbolic/trait.TransitionGroup.html) |
 
-oxidd encodes a description as a singleton LDD, the *meta-LDD*, so that the
-description is an LDD node and can be part of the operation-cache key, like
-the operands. In the meta-LDD a read-and-write position takes two levels, its
-*read half* and its *write half*, matching the two entries of the relation
-vector; the write half descends $R$ but not $X$. This is the $\RW$ case
-above, split over two calls.
+Both backends encode a description as a singleton LDD, the *meta-LDD*, so
+that the description is an LDD node and can be part of the operation-cache
+key, like the operands. In the meta-LDD a read-and-write position takes two
+levels, its *read half* and its *write half*, matching the two entries of the
+relation vector. This is the $\RW$ case above, split over two calls. In oxidd
+the read half descends $X$ and $R$, and the write half only $R$. Sylvan
+descends $X$ at the write half instead, so that a
+[copy node](copy-nodes.md) there can write the value that was read.
 
-The operands therefore do not always determine the level of the result: when
+In oxidd the operands therefore do not always determine the level of the result: when
 the read half of a read-and-write position consumes the last level of $X$,
 the call at the write half has the terminal $\One$ for $X$, and two relations
 of different shapes can end in the same nodes for $R$ and the meta-LDD at

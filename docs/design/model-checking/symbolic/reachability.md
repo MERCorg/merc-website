@@ -143,7 +143,7 @@ exploration and caches results across calls; those aspects are not formalised.
 | `breadth-first` | breadth-first search | `merc_symbolic` |
 | `chaining` | chaining | `merc_symbolic` |
 | `fixpoint`, `fixpoint-chaining` | each group fired to a fixpoint before the next (not formalised) | `merc_symbolic` |
-| `saturation` | recursive saturation, with learning | `saturate` of oxidd's `oxidd-rules-ldd`, driven by `merc_symbolic` |
+| `saturation` | recursive saturation, with learning | `LddOps::saturate` of the backend: `saturate` of oxidd's `oxidd-rules-ldd`, or merc's saturation on Sylvan's relational product, driven by `merc_symbolic` |
 
 REACH is formalised but not implemented in merc; mCRL2's `lpsreach --reach` implements
 it.
@@ -192,9 +192,10 @@ the relations change; on the models measured so far this takes two passes. REACH
 avoids the repetition, because its result for a node is defined by all
 transitions of the events, learned or not [Brand2023].
 
-**Parallelism.** Saturation splits the spine of a node in halves that are
-saturated on different workers, until the split depth of the worker pool is used
-up. Learning continues the recursion of saturation: its operations split only
+**Parallelism.** With oxidd, saturation splits the spine of a node in halves
+that are saturated on different workers, until the split depth of the worker pool
+is used up. With Sylvan and `--threads` greater than 1, the down and right
+children of a node are saturated as separate tasks on Sylvan's workers. Learning continues the recursion of saturation: its operations split only
 where saturation still may, and every worker keeps its own enumeration context for
 the whole exploration.
 

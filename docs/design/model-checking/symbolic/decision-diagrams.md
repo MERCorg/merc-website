@@ -15,9 +15,15 @@
 The symbolic algorithms of merc represent sets of states, and transition
 relations between them, as *list decision diagrams* (LDDs), and convert them to
 *binary decision diagrams* (BDDs) where an algorithm needs Boolean variables, as
-[symbolic bisimulation](symbolic-bisimulation.md) does. The LDDs are those of
-merc's fork of [OxiDD](https://oxidd.net), and the symbolic transition systems
-built on them are in [`merc_symbolic`](https://mercorg.github.io/merc/merc_symbolic/index.html).
+[symbolic bisimulation](symbolic-bisimulation.md) does. The symbolic transition
+systems are in [`merc_symbolic`](https://mercorg.github.io/merc/merc_symbolic/index.html),
+whose algorithms are generic over a decision diagram library, the *backend*:
+merc's fork of [oxidd](https://oxidd.net), the default, or
+[Sylvan](https://github.com/trolando/sylvan) in builds with the `sylvan` cargo
+feature, selected with `--backend` of the symbolic tools. The traits
+[`LddBackend`](https://mercorg.github.io/merc/merc_symbolic/trait.LddBackend.html)
+and [`BddBackend`](https://mercorg.github.io/merc/merc_symbolic/trait.BddBackend.html)
+give the operations that an algorithm may use.
 This page defines state vectors and LDDs (Definitions 1 and 2), states their
 canonicity (Theorem 1), defines the sparse transition relations of a symbolic
 transition system (Definitions 3 and 4), and the encoding into BDDs
@@ -176,7 +182,8 @@ defined symmetrically. Reachability, by breadth-first iteration or by
 whose groups may also hold the index of the action label at one position of
 their relation vectors.
 [`read_sylvan`](https://mercorg.github.io/merc/merc_symbolic/fn.read_sylvan.html)
-reads such a system from the binary format of Sylvan, and
+reads such a system from the binary format of Sylvan, whose relations may
+contain [copy nodes](copy-nodes.md), and
 [`reachability`](https://mercorg.github.io/merc/merc_symbolic/fn.reachability.html)
 computes its reachable states.
 
